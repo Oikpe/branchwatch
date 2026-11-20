@@ -1,0 +1,19 @@
+# Containerlab runtime
+clab-*/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Temporary topology backups
+*.bak
+*.pre-mtu
+*.mtu1500-backup
+
+# Local checkpoints and config snapshots
+SESSION_STATE.md
+*.ipv4.conf
+*.ipv4.cli
+*.ospf-full.conf
+*.ospf-full.cli

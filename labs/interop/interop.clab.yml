@@ -1,0 +1,24 @@
+name: m2-interop
+
+topology:
+  nodes:
+    frr1:
+      kind: frr
+      image: quay.io/frrouting/frr:containerlab-10.7.1
+      startup-config: configs/frr1.conf
+      enforce-startup-config: true
+      daemons:
+        - ospfd
+      exec:
+        - ip link set dev eth1 mtu 1500
+
+    srl1:
+      kind: nokia_srlinux
+      type: ixr-d2l
+      image: ghcr.io/nokia/srlinux:26.7.2-519
+      startup-config: configs/srl1.cli
+      enforce-startup-config: true
+
+  links:
+    - endpoints: ["frr1:eth1", "srl1:ethernet-1/1"]
+      mtu: 9500
