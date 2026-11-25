@@ -1,0 +1,59 @@
+
+name: m3-multi-site
+
+topology:
+  defaults:
+    enforce-startup-config: true
+
+  kinds:
+    frr:
+      image: quay.io/frrouting/frr:containerlab-10.7.1
+      daemons:
+        - ospfd
+      exec:
+        - ip link set dev eth1 mtu 1500
+
+  nodes:
+    hub-a:
+      kind: nokia_srlinux
+      type: ixr-d2l
+      image: ghcr.io/nokia/srlinux:26.7.2-519
+      startup-config: configs/hub-a.cli
+
+    hub-b:
+      kind: frr
+      startup-config: configs/hub-b.conf
+
+    br-01:
+      kind: frr
+      startup-config: configs/br-01.conf
+
+    br-02:
+      kind: frr
+      startup-config: configs/br-02.conf
+
+    br-03:
+      kind: frr
+      startup-config: configs/br-03.conf
+
+  links:
+    - endpoints: ["hub-a:ethernet-1/1", "hub-b:eth1"]
+      mtu: 9500
+
+    - endpoints: ["hub-a:ethernet-1/2", "br-01:eth1"]
+      mtu: 9500
+
+    - endpoints: ["hub-a:ethernet-1/3", "br-02:eth1"]
+      mtu: 9500
+
+    - endpoints: ["hub-a:ethernet-1/4", "br-03:eth1"]
+      mtu: 9500
+
+    - endpoints: ["hub-b:eth2", "br-01:eth2"]
+      mtu: 1500
+
+    - endpoints: ["hub-b:eth3", "br-02:eth2"]
+      mtu: 1500
+
+    - endpoints: ["hub-b:eth4", "br-03:eth2"]
+      mtu: 1500
