@@ -1,0 +1,33 @@
+M4 BR02 Pre-Failure Baseline
+2026-11-25T13:09:43Z
+OSPF Neighbors
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.255.0.1        1 Full/-          3m43s             37.164s 10.20.0.9       eth1:10.20.0.10                      0     0     0
+10.255.0.2        1 Full/-          3m43s             36.908s 10.20.0.21      eth2:10.20.0.22                      0     0     0
+
+Route to Hub A
+Routing entry for 10.255.0.1/32
+  Known via "ospf", distance 110, metric 10, best
+  Last update 00:03:37 ago
+  Flags: Selected 
+  Status: Installed 
+  * 10.20.0.9, via eth1, weight 1
+
+Route to BR03
+Routing entry for 10.255.0.13/32
+  Known via "ospf", distance 110, metric 20, best
+  Last update 00:03:37 ago
+  Flags: Selected 
+  Status: Installed 
+  * 10.20.0.9, via eth1, weight 1
+
+Connectivity to Hub A
+PING 10.255.0.1 (10.255.0.1) from 10.255.0.12: 56 data bytes
+64 bytes from 10.255.0.1: seq=0 ttl=64 time=2.181 ms
+64 bytes from 10.255.0.1: seq=1 ttl=64 time=3.491 ms
+64 bytes from 10.255.0.1: seq=2 ttl=64 time=1.430 ms
+
+--- 10.255.0.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 1.430/2.367/3.491 ms

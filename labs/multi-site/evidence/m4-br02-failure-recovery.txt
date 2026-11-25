@@ -1,0 +1,60 @@
+=== Primary Link Failure ===
+2026-11-25T13:24:20Z
+=== OSPF Neighbors After Failure ===
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.255.0.2        1 Full/-          18m25s            34.402s 10.20.0.21      eth2:10.20.0.22                      1     0     0
+
+=== Route to Hub A After Failure ===
+Routing entry for 10.255.0.1/32
+  Known via "ospf", distance 110, metric 110, best
+  Last update 00:00:04 ago
+  Flags: Selected 
+  Status: Installed 
+  * 10.20.0.21, via eth2, weight 1
+
+=== Route to BR03 After Failure ===
+Routing entry for 10.255.0.13/32
+  Known via "ospf", distance 110, metric 120, best
+  Last update 00:00:04 ago
+  Flags: Selected 
+  Status: Installed 
+  * 10.20.0.21, via eth2, weight 1
+
+=== Restore Primary Link ===
+2026-11-25T13:24:26Z
+=== OSPF Neighbors After Recovery ===
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.255.0.2        1 Full/-          18m31s            39.082s 10.20.0.21      eth2:10.20.0.22                      0     0     0
+
+=== Route to Hub A After Recovery ===
+Routing entry for 10.255.0.1/32
+  Known via "ospf", distance 110, metric 110, best
+  Last update 00:00:09 ago
+  Flags: Selected 
+  Status: Installed 
+  * 10.20.0.21, via eth2, weight 1
+
+=== Verified Recovery ===
+2026-11-25T13:33:02Z
+eth1@if20        UP             aa:c1:ab:e5:04:a5 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.255.0.2        1 Full/-          27m02s            37.960s 10.20.0.21      eth2:10.20.0.22                      0     0     0
+10.255.0.1        1 Full/-          8m26s             34.842s 10.20.0.9       eth1:10.20.0.10                      0     0     0
+
+Routing entry for 10.255.0.1/32
+  Known via "ospf", distance 110, metric 10, best
+  Last update 00:08:23 ago
+  Flags: Selected 
+  Status: Installed 
+  * 10.20.0.9, via eth1, weight 1
+
+Routing entry for 10.255.0.13/32
+  Known via "ospf", distance 110, metric 20, best
+  Last update 00:08:23 ago
+  Flags: Selected 
+  Status: Installed 
+  * 10.20.0.9, via eth1, weight 1
+
