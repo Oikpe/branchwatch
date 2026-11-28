@@ -1,0 +1,83 @@
+=== M2 WSL2 Regression ===
+2026-11-27T19:19:51+07:00
+6.18.58.1-microsoft-standard-WSL2
+
+=== Container state ===
+/clab-m2-interop-frr1 status=running pid=8142 restarts=0
+/clab-m2-interop-srl1 status=running pid=8383 restarts=0
+/clab-m2-interop-srl1-netns status=running pid=8141 restarts=0
+
+=== FRR OSPF neighbor ===
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+2.2.2.2           1 Full/-          6m47s             33.313s 10.12.0.2       eth1:10.12.0.1                       0     0     0
+
+
+=== SR Linux OSPF neighbor ===
+========================================================================================================================================================================================================
+Net-Inst default OSPFv2 Instance default Neighbors
+========================================================================================================================================================================================================
++---------------------------------------------------------------------------------------+
+| Interface-Name         Rtr Id            State        Pri   RetxQ    Time Before Dead |
++=======================================================================================+
+| ethernet-1/1.0         1.1.1.1           full         1     0        32               |
++---------------------------------------------------------------------------------------+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+No. of Neighbors: 1
+========================================================================================================================================================================================================
+
+=== FRR OSPF routes ===
+Codes: K - kernel route, C - connected, L - local, S - static,
+       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric, t - Table-Direct,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+IPv4 unicast VRF default:
+O>* 10.255.2.2/32 [110/10] via 10.12.0.2, eth1, weight 1, 00:06:43
+
+=== SR Linux IPv4 routes ===
+========================================================================================================================================================================================================
+IPv4-unicast route table for default network-instance
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Flags: > (best), * (unviable), ! (failed)
+     : L (leaked route from another network-instance)
+     : B (backup NHG active and displayed)
+     : S (statistics supported)
+     : D (dynamic LB), R (resilient LB)
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Prefix               Route Type   Metric   Pref    Flags    Next-Hop(s)
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+10.12.0.0/30         local        0        0       >        10.12.0.2(ethernet-1/1.0)
+10.255.1.1/32        ospfv2       16       10      >        10.12.0.1(ethernet-1/1.0)
+
+=== FRR to SR Linux ===
+PING 10.255.2.2 (10.255.2.2) from 10.255.1.1: 56 data bytes
+64 bytes from 10.255.2.2: seq=0 ttl=64 time=1.737 ms
+64 bytes from 10.255.2.2: seq=1 ttl=64 time=1.731 ms
+64 bytes from 10.255.2.2: seq=2 ttl=64 time=1.758 ms
+
+--- 10.255.2.2 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 1.731/1.742/1.758 ms
+
+=== SR Linux to FRR ===
+Using network instance default
+PING 10.255.1.1 (10.255.1.1) from 10.255.2.2 : 56(84) bytes of data.
+64 bytes from 10.255.1.1: icmp_seq=1 ttl=64 time=1.49 ms
+64 bytes from 10.255.1.1: icmp_seq=2 ttl=64 time=2.08 ms
+64 bytes from 10.255.1.1: icmp_seq=3 ttl=64 time=1.44 ms
+
+--- 10.255.1.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 1999ms
+rtt min/avg/max/mdev = 1.443/1.669/2.075/0.287 ms
+
+=== Resource utilization ===
+CONTAINER ID   NAME                         CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O       PIDS
+59c90a4cbf0e   clab-m2-interop-srl1         0.00%     0B / 0B               0.00%     0B / 0B           0B / 0B         0
+f21a2547ccdd   clab-m2-interop-frr1         0.03%     27.31MiB / 15.48GiB   0.17%     8.17kB / 1.07kB   38MB / 8.25MB   12
+cbfd0ba0896c   clab-m2-interop-srl1-netns   0.00%     0B / 0B               0.00%     0B / 0B           0B / 0B         0
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       2.6Gi        12Gi       7.1Mi       964Mi        12Gi
+Swap:          4.0Gi          0B       4.0Gi
