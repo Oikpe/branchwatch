@@ -1,0 +1,578 @@
+    0.014230 CLOCK    2026-12-01T18:14:23.393461+07:00
+    0.014256 PHASE    BASELINE
+    0.014269 COMMAND  nsenter -t 5999 -n -- ip route get 10.255.0.1 from 10.255.0.12
+    0.016269 OUTPUT   10.255.0.1 from 10.255.0.12 via 10.20.0.9 dev eth1 uid 0 
+    0.016290 OUTPUT       cache 
+    0.016294 EXIT     0
+    0.016308 COMMAND  docker exec clab-m3-multi-site-br-02 vtysh -c 'show ip ospf neighbor' -c 'show ip route 10.255.0.1/32' -c 'show ip route 10.255.0.13/32'
+    0.051635 OUTPUT   
+    0.051671 OUTPUT   Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+    0.051674 OUTPUT   10.255.0.2        1 Full/-          2h05m20s          30.292s 10.20.0.21      eth2:10.20.0.22                      0     0     0
+    0.051675 OUTPUT   10.255.0.1        1 Full/-          10m53s            36.710s 10.20.0.9       eth1:10.20.0.10                      0     0     0
+    0.051677 OUTPUT   
+    0.051678 OUTPUT   Routing entry for 10.255.0.1/32
+    0.051682 OUTPUT     Known via "ospf", distance 110, metric 10, best
+    0.051684 OUTPUT     Last update 00:10:53 ago
+    0.051685 OUTPUT     Flags: Selected 
+    0.051687 OUTPUT     Status: Installed 
+    0.051688 OUTPUT     * 10.20.0.9, via eth1, weight 1
+    0.051689 OUTPUT   
+    0.051691 OUTPUT   Routing entry for 10.255.0.13/32
+    0.051692 OUTPUT     Known via "ospf", distance 110, metric 20, best
+    0.051694 OUTPUT     Last update 00:10:53 ago
+    0.051708 OUTPUT     Flags: Selected 
+    0.051710 OUTPUT     Status: Installed 
+    0.051712 OUTPUT     * 10.20.0.9, via eth1, weight 1
+    0.051714 OUTPUT   
+    0.051717 EXIT     0
+    0.051730 START    nsenter -t 5999 -n -- stdbuf -oL ip -o -ts monitor link route
+    0.052113 START    nsenter -t 5999 -n -- stdbuf -oL ping -n -D -O -I 10.255.0.12 -i 0.2 -c 450 10.255.0.1
+    0.054571 ICMP     PING 10.255.0.1 (10.255.0.1) from 10.255.0.12 : 56(84) bytes of data.
+    0.056003 ICMP     [1796123663.435233] 64 bytes from 10.255.0.1: icmp_seq=1 ttl=64 time=1.39 ms
+    0.257314 ICMP     [1796123663.636472] 64 bytes from 10.255.0.1: icmp_seq=2 ttl=64 time=1.91 ms
+    0.457893 ICMP     [1796123663.837095] 64 bytes from 10.255.0.1: icmp_seq=3 ttl=64 time=1.32 ms
+    0.657905 ICMP     [1796123664.037106] 64 bytes from 10.255.0.1: icmp_seq=4 ttl=64 time=0.755 ms
+    0.860938 ICMP     [1796123664.240133] 64 bytes from 10.255.0.1: icmp_seq=5 ttl=64 time=1.10 ms
+    1.060946 ICMP     [1796123664.440126] 64 bytes from 10.255.0.1: icmp_seq=6 ttl=64 time=0.701 ms
+    1.265001 ICMP     [1796123664.644192] 64 bytes from 10.255.0.1: icmp_seq=7 ttl=64 time=1.22 ms
+    1.464934 ICMP     [1796123664.844114] 64 bytes from 10.255.0.1: icmp_seq=8 ttl=64 time=0.659 ms
+    1.668992 ICMP     [1796123665.048185] 64 bytes from 10.255.0.1: icmp_seq=9 ttl=64 time=1.18 ms
+    1.868900 ICMP     [1796123665.248101] 64 bytes from 10.255.0.1: icmp_seq=10 ttl=64 time=0.661 ms
+    2.073924 ICMP     [1796123665.453108] 64 bytes from 10.255.0.1: icmp_seq=11 ttl=64 time=2.08 ms
+    2.272901 ICMP     [1796123665.652094] 64 bytes from 10.255.0.1: icmp_seq=12 ttl=64 time=0.582 ms
+    2.477945 ICMP     [1796123665.857145] 64 bytes from 10.255.0.1: icmp_seq=13 ttl=64 time=2.14 ms
+    2.677009 ICMP     [1796123666.056196] 64 bytes from 10.255.0.1: icmp_seq=14 ttl=64 time=0.777 ms
+    2.881969 ICMP     [1796123666.261168] 64 bytes from 10.255.0.1: icmp_seq=15 ttl=64 time=2.15 ms
+    3.080907 ICMP     [1796123666.460111] 64 bytes from 10.255.0.1: icmp_seq=16 ttl=64 time=0.626 ms
+    3.284910 ICMP     [1796123666.664112] 64 bytes from 10.255.0.1: icmp_seq=17 ttl=64 time=1.13 ms
+    3.485009 ICMP     [1796123666.864197] 64 bytes from 10.255.0.1: icmp_seq=18 ttl=64 time=0.692 ms
+    3.688897 ICMP     [1796123667.068098] 64 bytes from 10.255.0.1: icmp_seq=19 ttl=64 time=1.12 ms
+    3.889971 ICMP     [1796123667.269112] 64 bytes from 10.255.0.1: icmp_seq=20 ttl=64 time=1.68 ms
+    4.089922 ICMP     [1796123667.469118] 64 bytes from 10.255.0.1: icmp_seq=21 ttl=64 time=0.720 ms
+    4.292918 ICMP     [1796123667.672108] 64 bytes from 10.255.0.1: icmp_seq=22 ttl=64 time=1.09 ms
+    4.492932 ICMP     [1796123667.872123] 64 bytes from 10.255.0.1: icmp_seq=23 ttl=64 time=0.758 ms
+    4.696943 ICMP     [1796123668.076142] 64 bytes from 10.255.0.1: icmp_seq=24 ttl=64 time=1.06 ms
+    4.897967 ICMP     [1796123668.277139] 64 bytes from 10.255.0.1: icmp_seq=25 ttl=64 time=0.683 ms
+    5.052581 EVENT    PRIMARY_DOWN_BEGIN
+    5.052626 COMMAND  nsenter -t 5999 -n -- ip link set dev eth1 down
+    5.054776 NETLINK  [2026-12-01T18:14:28.433828] 17: eth1@if16: <BROADCAST,MULTICAST> mtu 1500 qdisc noqueue state DOWN group default \    link/ether aa:c1:ab:06:02:7f brd ff:ff:ff:ff:ff:ff link-netns clab-m3-multi-site-hub-a\    altname clab-o-6c0feee352b18524
+    5.054943 NETLINK  [2026-12-01T18:14:28.433938] Deleted fe80::/64 dev eth1 proto kernel metric 256 pref medium
+    5.054960 NETLINK  [2026-12-01T18:14:28.433948] Deleted anycast fe80:: dev eth1 table local proto kernel metric 0 pref medium
+    5.054965 NETLINK  [2026-12-01T18:14:28.433975] Deleted local fe80::a8c1:abff:fe06:27f dev eth1 table local proto kernel metric 0 pref medium
+    5.054968 NETLINK  [2026-12-01T18:14:28.433978] Deleted multicast ff00::/8 dev eth1 table local proto kernel metric 256 pref medium
+    5.054992 EXIT     0
+    5.054998 EVENT    PRIMARY_DOWN_END
+    5.065996 NETLINK  [2026-12-01T18:14:28.445157] 10.20.0.8/30 nhid 38 via 10.20.0.21 dev eth2 proto ospf metric 20
+    5.066025 NETLINK  [2026-12-01T18:14:28.445194] 10.20.0.0/30 nhid 38 via 10.20.0.21 dev eth2 proto ospf metric 20
+    5.066028 NETLINK  [2026-12-01T18:14:28.445199] 10.20.0.4/30 nhid 38 via 10.20.0.21 dev eth2 proto ospf metric 20
+    5.066030 NETLINK  [2026-12-01T18:14:28.445201] 10.20.0.12/30 nhid 38 via 10.20.0.21 dev eth2 proto ospf metric 20
+    5.066031 NETLINK  [2026-12-01T18:14:28.445203] 10.20.0.16/30 nhid 38 via 10.20.0.21 dev eth2 proto ospf metric 20
+    5.066033 NETLINK  [2026-12-01T18:14:28.445205] 10.20.0.24/30 nhid 38 via 10.20.0.21 dev eth2 proto ospf metric 20
+    5.066034 NETLINK  [2026-12-01T18:14:28.445206] 10.255.0.1 nhid 38 via 10.20.0.21 dev eth2 proto ospf metric 20
+    5.066038 NETLINK  [2026-12-01T18:14:28.445208] 10.255.0.2 nhid 38 via 10.20.0.21 dev eth2 proto ospf metric 20
+    5.066043 NETLINK  [2026-12-01T18:14:28.445210] 10.255.0.11 nhid 38 via 10.20.0.21 dev eth2 proto ospf metric 20
+    5.066045 NETLINK  [2026-12-01T18:14:28.445212] 10.255.0.13 nhid 38 via 10.20.0.21 dev eth2 proto ospf metric 20
+    5.169598 NETLINK  [2026-12-01T18:14:28.548772] Deleted 10.20.0.8/30 nhid 38 via 10.20.0.21 dev eth2 proto ospf metric 20
+    5.303787 ICMP     [1796123668.682962] no answer yet for icmp_seq=26
+    5.507871 ICMP     [1796123668.887017] no answer yet for icmp_seq=27
+    5.711762 ICMP     [1796123669.090958] no answer yet for icmp_seq=28
+    5.915823 ICMP     [1796123669.294997] no answer yet for icmp_seq=29
+    6.119912 ICMP     [1796123669.499106] no answer yet for icmp_seq=30
+    6.122058 ICMP     [1796123669.501265] 64 bytes from 10.255.0.1: icmp_seq=31 ttl=63 time=2.10 ms
+    6.321897 ICMP     [1796123669.701098] 64 bytes from 10.255.0.1: icmp_seq=32 ttl=63 time=1.53 ms
+    6.522141 ICMP     [1796123669.901315] 64 bytes from 10.255.0.1: icmp_seq=33 ttl=63 time=0.787 ms
+    6.725034 ICMP     [1796123670.104219] 64 bytes from 10.255.0.1: icmp_seq=34 ttl=63 time=1.21 ms
+    6.924916 ICMP     [1796123670.304116] 64 bytes from 10.255.0.1: icmp_seq=35 ttl=63 time=0.628 ms
+    7.128909 ICMP     [1796123670.508110] 64 bytes from 10.255.0.1: icmp_seq=36 ttl=63 time=1.08 ms
+    7.328921 ICMP     [1796123670.708111] 64 bytes from 10.255.0.1: icmp_seq=37 ttl=63 time=0.737 ms
+    7.536912 ICMP     [1796123670.916114] 64 bytes from 10.255.0.1: icmp_seq=38 ttl=63 time=1.14 ms
+    7.736902 ICMP     [1796123671.116105] 64 bytes from 10.255.0.1: icmp_seq=39 ttl=63 time=0.728 ms
+    7.940894 ICMP     [1796123671.320098] 64 bytes from 10.255.0.1: icmp_seq=40 ttl=63 time=1.07 ms
+    8.142120 ICMP     [1796123671.521306] 64 bytes from 10.255.0.1: icmp_seq=41 ttl=63 time=1.87 ms
+    8.342924 ICMP     [1796123671.722121] 64 bytes from 10.255.0.1: icmp_seq=42 ttl=63 time=1.45 ms
+    8.542944 ICMP     [1796123671.922147] 64 bytes from 10.255.0.1: icmp_seq=43 ttl=63 time=0.773 ms
+    8.745898 ICMP     [1796123672.125098] 64 bytes from 10.255.0.1: icmp_seq=44 ttl=63 time=2.06 ms
+    8.945920 ICMP     [1796123672.325120] 64 bytes from 10.255.0.1: icmp_seq=45 ttl=63 time=1.76 ms
+    9.148240 ICMP     [1796123672.527401] 64 bytes from 10.255.0.1: icmp_seq=46 ttl=63 time=2.75 ms
+    9.349268 ICMP     [1796123672.728427] 64 bytes from 10.255.0.1: icmp_seq=47 ttl=63 time=2.68 ms
+    9.548954 ICMP     [1796123672.928152] 64 bytes from 10.255.0.1: icmp_seq=48 ttl=63 time=1.31 ms
+    9.749150 ICMP     [1796123673.128312] 64 bytes from 10.255.0.1: icmp_seq=49 ttl=63 time=0.870 ms
+    9.957045 ICMP     [1796123673.336222] 64 bytes from 10.255.0.1: icmp_seq=50 ttl=63 time=1.24 ms
+   10.156898 ICMP     [1796123673.536100] 64 bytes from 10.255.0.1: icmp_seq=51 ttl=63 time=0.609 ms
+   10.361890 ICMP     [1796123673.741094] 64 bytes from 10.255.0.1: icmp_seq=52 ttl=63 time=1.99 ms
+   10.561117 ICMP     [1796123673.940276] 64 bytes from 10.255.0.1: icmp_seq=53 ttl=63 time=0.901 ms
+   10.770281 ICMP     [1796123674.149402] 64 bytes from 10.255.0.1: icmp_seq=54 ttl=63 time=2.24 ms
+   10.969992 ICMP     [1796123674.349185] 64 bytes from 10.255.0.1: icmp_seq=55 ttl=63 time=1.51 ms
+   11.169982 ICMP     [1796123674.549176] 64 bytes from 10.255.0.1: icmp_seq=56 ttl=63 time=0.701 ms
+   11.377145 ICMP     [1796123674.756342] 64 bytes from 10.255.0.1: icmp_seq=57 ttl=63 time=1.38 ms
+   11.577009 ICMP     [1796123674.956203] 64 bytes from 10.255.0.1: icmp_seq=58 ttl=63 time=0.592 ms
+   11.781002 ICMP     [1796123675.160206] 64 bytes from 10.255.0.1: icmp_seq=59 ttl=63 time=1.14 ms
+   11.981197 ICMP     [1796123675.360374] 64 bytes from 10.255.0.1: icmp_seq=60 ttl=63 time=0.888 ms
+   12.184925 ICMP     [1796123675.564123] 64 bytes from 10.255.0.1: icmp_seq=61 ttl=63 time=1.10 ms
+   12.384915 ICMP     [1796123675.764117] 64 bytes from 10.255.0.1: icmp_seq=62 ttl=63 time=0.687 ms
+   12.592984 ICMP     [1796123675.972186] 64 bytes from 10.255.0.1: icmp_seq=63 ttl=63 time=1.18 ms
+   12.792950 ICMP     [1796123676.172150] 64 bytes from 10.255.0.1: icmp_seq=64 ttl=63 time=0.704 ms
+   13.000911 ICMP     [1796123676.380113] 64 bytes from 10.255.0.1: icmp_seq=65 ttl=63 time=1.13 ms
+   13.200922 ICMP     [1796123676.580117] 64 bytes from 10.255.0.1: icmp_seq=66 ttl=63 time=0.721 ms
+   13.404908 ICMP     [1796123676.784104] 64 bytes from 10.255.0.1: icmp_seq=67 ttl=63 time=1.07 ms
+   13.605937 ICMP     [1796123676.985134] 64 bytes from 10.255.0.1: icmp_seq=68 ttl=63 time=1.71 ms
+   13.805911 ICMP     [1796123677.185108] 64 bytes from 10.255.0.1: icmp_seq=69 ttl=63 time=0.705 ms
+   14.008925 ICMP     [1796123677.388127] 64 bytes from 10.255.0.1: icmp_seq=70 ttl=63 time=1.16 ms
+   14.211108 ICMP     [1796123677.590281] 64 bytes from 10.255.0.1: icmp_seq=71 ttl=63 time=2.68 ms
+   14.409879 ICMP     [1796123677.789085] 64 bytes from 10.255.0.1: icmp_seq=72 ttl=63 time=0.537 ms
+   14.613945 ICMP     [1796123677.993140] 64 bytes from 10.255.0.1: icmp_seq=73 ttl=63 time=2.14 ms
+   14.813963 ICMP     [1796123678.193164] 64 bytes from 10.255.0.1: icmp_seq=74 ttl=63 time=1.88 ms
+   15.014906 ICMP     [1796123678.394111] 64 bytes from 10.255.0.1: icmp_seq=75 ttl=63 time=1.67 ms
+   15.055091 PHASE    BACKUP
+   15.055143 COMMAND  nsenter -t 5999 -n -- ip route get 10.255.0.1 from 10.255.0.12
+   15.057013 OUTPUT   10.255.0.1 from 10.255.0.12 via 10.20.0.21 dev eth2 uid 0 
+   15.057037 OUTPUT       cache 
+   15.057040 EXIT     0
+   15.057053 COMMAND  docker exec clab-m3-multi-site-br-02 vtysh -c 'show ip ospf neighbor' -c 'show ip route 10.255.0.1/32' -c 'show ip route 10.255.0.13/32'
+   15.094518 OUTPUT   
+   15.094543 OUTPUT   Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+   15.094546 OUTPUT   10.255.0.2        1 Full/-          2h05m35s          35.251s 10.20.0.21      eth2:10.20.0.22                      0     0     0
+   15.094548 OUTPUT   
+   15.094550 OUTPUT   Routing entry for 10.255.0.1/32
+   15.094552 OUTPUT     Known via "ospf", distance 110, metric 110, best
+   15.094554 OUTPUT     Last update 00:00:10 ago
+   15.094555 OUTPUT     Flags: Selected 
+   15.094557 OUTPUT     Status: Installed 
+   15.094558 OUTPUT     * 10.20.0.21, via eth2, weight 1
+   15.094559 OUTPUT   
+   15.094561 OUTPUT   Routing entry for 10.255.0.13/32
+   15.094562 OUTPUT     Known via "ospf", distance 110, metric 120, best
+   15.094564 OUTPUT     Last update 00:00:10 ago
+   15.094565 OUTPUT     Flags: Selected 
+   15.094566 OUTPUT     Status: Installed 
+   15.094568 OUTPUT     * 10.20.0.21, via eth2, weight 1
+   15.094569 OUTPUT   
+   15.094572 EXIT     0
+   15.214988 ICMP     [1796123678.594176] 64 bytes from 10.255.0.1: icmp_seq=76 ttl=63 time=0.776 ms
+   15.417932 ICMP     [1796123678.797116] 64 bytes from 10.255.0.1: icmp_seq=77 ttl=63 time=2.02 ms
+   15.616932 ICMP     [1796123678.996128] 64 bytes from 10.255.0.1: icmp_seq=78 ttl=63 time=0.694 ms
+   15.821083 ICMP     [1796123679.200249] 64 bytes from 10.255.0.1: icmp_seq=79 ttl=63 time=1.20 ms
+   16.020918 ICMP     [1796123679.400101] 64 bytes from 10.255.0.1: icmp_seq=80 ttl=63 time=0.586 ms
+   16.224928 ICMP     [1796123679.604115] 64 bytes from 10.255.0.1: icmp_seq=81 ttl=63 time=1.10 ms
+   16.426029 ICMP     [1796123679.805224] 64 bytes from 10.255.0.1: icmp_seq=82 ttl=63 time=1.80 ms
+   16.625957 ICMP     [1796123680.005153] 64 bytes from 10.255.0.1: icmp_seq=83 ttl=63 time=0.541 ms
+   16.828916 ICMP     [1796123680.208114] 64 bytes from 10.255.0.1: icmp_seq=84 ttl=63 time=1.07 ms
+   17.030375 ICMP     [1796123680.409517] 64 bytes from 10.255.0.1: icmp_seq=85 ttl=63 time=2.06 ms
+   17.230047 ICMP     [1796123680.609239] 64 bytes from 10.255.0.1: icmp_seq=86 ttl=63 time=1.29 ms
+   17.429954 ICMP     [1796123680.809148] 64 bytes from 10.255.0.1: icmp_seq=87 ttl=63 time=0.635 ms
+   17.633050 ICMP     [1796123681.012245] 64 bytes from 10.255.0.1: icmp_seq=88 ttl=63 time=1.25 ms
+   17.832920 ICMP     [1796123681.212120] 64 bytes from 10.255.0.1: icmp_seq=89 ttl=63 time=0.535 ms
+   18.038101 ICMP     [1796123681.417298] 64 bytes from 10.255.0.1: icmp_seq=90 ttl=63 time=2.27 ms
+   18.237129 ICMP     [1796123681.616301] 64 bytes from 10.255.0.1: icmp_seq=91 ttl=63 time=0.726 ms
+   18.441996 ICMP     [1796123681.821167] 64 bytes from 10.255.0.1: icmp_seq=92 ttl=63 time=2.11 ms
+   18.640930 ICMP     [1796123682.020132] 64 bytes from 10.255.0.1: icmp_seq=93 ttl=63 time=0.599 ms
+   18.849171 ICMP     [1796123682.228296] 64 bytes from 10.255.0.1: icmp_seq=94 ttl=63 time=1.24 ms
+   19.048944 ICMP     [1796123682.428088] 64 bytes from 10.255.0.1: icmp_seq=95 ttl=63 time=0.440 ms
+   19.252911 ICMP     [1796123682.632102] 64 bytes from 10.255.0.1: icmp_seq=96 ttl=63 time=1.14 ms
+   19.453099 ICMP     [1796123682.832265] 64 bytes from 10.255.0.1: icmp_seq=97 ttl=63 time=0.801 ms
+   19.657904 ICMP     [1796123683.037103] 64 bytes from 10.255.0.1: icmp_seq=98 ttl=63 time=2.06 ms
+   19.856903 ICMP     [1796123683.236104] 64 bytes from 10.255.0.1: icmp_seq=99 ttl=63 time=0.658 ms
+   20.055102 EVENT    PRIMARY_UP_BEGIN
+   20.055175 COMMAND  nsenter -t 5999 -n -- ip link set dev eth1 up
+   20.057573 NETLINK  [2026-12-01T18:14:43.436732] 17: eth1@if16: <NO-CARRIER,BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state DOWN group default \    link/ether aa:c1:ab:06:02:7f brd ff:ff:ff:ff:ff:ff link-netns clab-m3-multi-site-hub-a\    altname clab-o-6c0feee352b18524
+   20.057598 NETLINK  [2026-12-01T18:14:43.436779] broadcast 10.20.0.11 dev eth1 table local proto kernel scope link src 10.20.0.10
+   20.057601 NETLINK  [2026-12-01T18:14:43.436787] 10.20.0.8/30 dev eth1 proto kernel scope link src 10.20.0.10
+   20.057603 NETLINK  [2026-12-01T18:14:43.436789] multicast ff00::/8 dev eth1 table local proto kernel metric 256 pref medium
+   20.057604 NETLINK  [2026-12-01T18:14:43.436792] fe80::/64 dev eth1 proto kernel metric 256 pref medium
+   20.057679 EXIT     0
+   20.057688 EVENT    PRIMARY_UP_END
+   20.057743 NETLINK  [2026-12-01T18:14:43.436927] 17: eth1@if16: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default \    link/ether aa:c1:ab:06:02:7f brd ff:ff:ff:ff:ff:ff link-netns clab-m3-multi-site-hub-a\    altname clab-o-6c0feee352b18524
+   20.101197 ICMP     [1796123683.480402] 64 bytes from 10.255.0.1: icmp_seq=100 ttl=63 time=41.4 ms
+   20.261925 ICMP     [1796123683.641105] 64 bytes from 10.255.0.1: icmp_seq=101 ttl=63 time=1.41 ms
+   20.461939 ICMP     [1796123683.841119] 64 bytes from 10.255.0.1: icmp_seq=102 ttl=63 time=0.726 ms
+   20.664938 ICMP     [1796123684.044139] 64 bytes from 10.255.0.1: icmp_seq=103 ttl=63 time=1.10 ms
+   20.864875 ICMP     [1796123684.244082] 64 bytes from 10.255.0.1: icmp_seq=104 ttl=63 time=0.580 ms
+   21.070063 ICMP     [1796123684.449245] 64 bytes from 10.255.0.1: icmp_seq=105 ttl=63 time=2.21 ms
+   21.269899 ICMP     [1796123684.649100] 64 bytes from 10.255.0.1: icmp_seq=106 ttl=63 time=1.58 ms
+   21.469975 ICMP     [1796123684.849150] 64 bytes from 10.255.0.1: icmp_seq=107 ttl=63 time=0.770 ms
+   21.475846 NETLINK  [2026-12-01T18:14:44.855025] local fe80::a8c1:abff:fe06:27f dev eth1 table local proto kernel metric 0 pref medium
+   21.475870 NETLINK  [2026-12-01T18:14:44.855074] anycast fe80:: dev eth1 table local proto kernel metric 0 pref medium
+   21.672892 ICMP     [1796123685.052092] 64 bytes from 10.255.0.1: icmp_seq=108 ttl=63 time=1.08 ms
+   21.873940 ICMP     [1796123685.253142] 64 bytes from 10.255.0.1: icmp_seq=109 ttl=63 time=1.78 ms
+   22.073931 ICMP     [1796123685.453116] 64 bytes from 10.255.0.1: icmp_seq=110 ttl=63 time=0.716 ms
+   22.278227 ICMP     [1796123685.657398] 64 bytes from 10.255.0.1: icmp_seq=111 ttl=63 time=2.36 ms
+   22.478054 ICMP     [1796123685.857242] 64 bytes from 10.255.0.1: icmp_seq=112 ttl=63 time=1.61 ms
+   22.680377 ICMP     [1796123686.059547] 64 bytes from 10.255.0.1: icmp_seq=113 ttl=63 time=2.95 ms
+   22.879971 ICMP     [1796123686.259172] 64 bytes from 10.255.0.1: icmp_seq=114 ttl=63 time=2.28 ms
+   23.078914 ICMP     [1796123686.458117] 64 bytes from 10.255.0.1: icmp_seq=115 ttl=63 time=0.545 ms
+   23.280928 ICMP     [1796123686.660132] 64 bytes from 10.255.0.1: icmp_seq=116 ttl=63 time=1.12 ms
+   23.481154 ICMP     [1796123686.860338] 64 bytes from 10.255.0.1: icmp_seq=117 ttl=63 time=0.922 ms
+   23.690245 ICMP     [1796123687.069409] 64 bytes from 10.255.0.1: icmp_seq=118 ttl=63 time=2.40 ms
+   23.889986 ICMP     [1796123687.269190] 64 bytes from 10.255.0.1: icmp_seq=119 ttl=63 time=1.47 ms
+   24.090899 ICMP     [1796123687.470107] 64 bytes from 10.255.0.1: icmp_seq=120 ttl=63 time=1.66 ms
+   24.290903 ICMP     [1796123687.670103] 64 bytes from 10.255.0.1: icmp_seq=121 ttl=63 time=0.693 ms
+   24.494027 ICMP     [1796123687.873204] 64 bytes from 10.255.0.1: icmp_seq=122 ttl=63 time=2.19 ms
+   24.694047 ICMP     [1796123688.073237] 64 bytes from 10.255.0.1: icmp_seq=123 ttl=63 time=1.73 ms
+   24.893911 ICMP     [1796123688.273116] 64 bytes from 10.255.0.1: icmp_seq=124 ttl=63 time=0.612 ms
+   25.096958 ICMP     [1796123688.476151] 64 bytes from 10.255.0.1: icmp_seq=125 ttl=63 time=1.15 ms
+   25.296888 ICMP     [1796123688.676087] 64 bytes from 10.255.0.1: icmp_seq=126 ttl=63 time=0.624 ms
+   25.500908 ICMP     [1796123688.880116] 64 bytes from 10.255.0.1: icmp_seq=127 ttl=63 time=1.10 ms
+   25.702110 ICMP     [1796123689.081288] 64 bytes from 10.255.0.1: icmp_seq=128 ttl=63 time=1.88 ms
+   25.901930 ICMP     [1796123689.281120] 64 bytes from 10.255.0.1: icmp_seq=129 ttl=63 time=0.560 ms
+   26.110022 ICMP     [1796123689.489214] 64 bytes from 10.255.0.1: icmp_seq=130 ttl=63 time=2.20 ms
+   26.308900 ICMP     [1796123689.688097] 64 bytes from 10.255.0.1: icmp_seq=131 ttl=63 time=0.621 ms
+   26.513953 ICMP     [1796123689.893147] 64 bytes from 10.255.0.1: icmp_seq=132 ttl=63 time=2.14 ms
+   26.714066 ICMP     [1796123690.093249] 64 bytes from 10.255.0.1: icmp_seq=133 ttl=63 time=1.82 ms
+   26.913942 ICMP     [1796123690.293139] 64 bytes from 10.255.0.1: icmp_seq=134 ttl=63 time=0.624 ms
+   27.116979 ICMP     [1796123690.496186] 64 bytes from 10.255.0.1: icmp_seq=135 ttl=63 time=1.13 ms
+   27.319142 ICMP     [1796123690.698319] 64 bytes from 10.255.0.1: icmp_seq=136 ttl=63 time=2.67 ms
+   27.518135 ICMP     [1796123690.897316] 64 bytes from 10.255.0.1: icmp_seq=137 ttl=63 time=0.694 ms
+   27.720877 ICMP     [1796123691.100080] 64 bytes from 10.255.0.1: icmp_seq=138 ttl=63 time=1.05 ms
+   27.922150 ICMP     [1796123691.301335] 64 bytes from 10.255.0.1: icmp_seq=139 ttl=63 time=1.98 ms
+   28.122897 ICMP     [1796123691.502102] 64 bytes from 10.255.0.1: icmp_seq=140 ttl=63 time=2.43 ms
+   28.322953 ICMP     [1796123691.702156] 64 bytes from 10.255.0.1: icmp_seq=141 ttl=63 time=1.79 ms
+   28.522888 ICMP     [1796123691.902093] 64 bytes from 10.255.0.1: icmp_seq=142 ttl=63 time=0.596 ms
+   28.726185 ICMP     [1796123692.105348] 64 bytes from 10.255.0.1: icmp_seq=143 ttl=63 time=2.29 ms
+   28.926131 ICMP     [1796123692.305314] 64 bytes from 10.255.0.1: icmp_seq=144 ttl=63 time=1.66 ms
+   29.125950 ICMP     [1796123692.505145] 64 bytes from 10.255.0.1: icmp_seq=145 ttl=63 time=0.561 ms
+   29.329944 ICMP     [1796123692.709144] 64 bytes from 10.255.0.1: icmp_seq=146 ttl=63 time=2.11 ms
+   29.528927 ICMP     [1796123692.908128] 64 bytes from 10.255.0.1: icmp_seq=147 ttl=63 time=0.718 ms
+   29.738094 ICMP     [1796123693.117269] 64 bytes from 10.255.0.1: icmp_seq=148 ttl=63 time=2.30 ms
+   29.939047 ICMP     [1796123693.318235] 64 bytes from 10.255.0.1: icmp_seq=149 ttl=63 time=2.60 ms
+   30.137945 ICMP     [1796123693.517148] 64 bytes from 10.255.0.1: icmp_seq=150 ttl=63 time=0.570 ms
+   30.342056 ICMP     [1796123693.721241] 64 bytes from 10.255.0.1: icmp_seq=151 ttl=63 time=2.08 ms
+   30.540965 ICMP     [1796123693.920157] 64 bytes from 10.255.0.1: icmp_seq=152 ttl=63 time=0.610 ms
+   30.746212 ICMP     [1796123694.125377] 64 bytes from 10.255.0.1: icmp_seq=153 ttl=63 time=2.34 ms
+   30.945987 ICMP     [1796123694.325178] 64 bytes from 10.255.0.1: icmp_seq=154 ttl=63 time=1.50 ms
+   31.145918 ICMP     [1796123694.525110] 64 bytes from 10.255.0.1: icmp_seq=155 ttl=63 time=0.504 ms
+   31.349006 ICMP     [1796123694.728185] 64 bytes from 10.255.0.1: icmp_seq=156 ttl=63 time=1.16 ms
+   31.548988 ICMP     [1796123694.928179] 64 bytes from 10.255.0.1: icmp_seq=157 ttl=63 time=0.712 ms
+   31.752952 ICMP     [1796123695.132151] 64 bytes from 10.255.0.1: icmp_seq=158 ttl=63 time=1.14 ms
+   31.954018 ICMP     [1796123695.333224] 64 bytes from 10.255.0.1: icmp_seq=159 ttl=63 time=1.78 ms
+   32.059898 NETLINK  [2026-12-01T18:14:55.439083] 10.20.0.0/30 nhid 44 via 10.20.0.9 dev eth1 proto ospf metric 20
+   32.059929 NETLINK  [2026-12-01T18:14:55.439125] 10.20.0.4/30 nhid 44 via 10.20.0.9 dev eth1 proto ospf metric 20
+   32.059932 NETLINK  [2026-12-01T18:14:55.439130] 10.20.0.12/30 nhid 44 via 10.20.0.9 dev eth1 proto ospf metric 20
+   32.059934 NETLINK  [2026-12-01T18:14:55.439132] 10.20.0.16/30 nhid 44 via 10.20.0.9 dev eth1 proto ospf metric 20
+   32.059935 NETLINK  [2026-12-01T18:14:55.439134] 10.20.0.24/30 nhid 44 via 10.20.0.9 dev eth1 proto ospf metric 20
+   32.059937 NETLINK  [2026-12-01T18:14:55.439136] 10.255.0.1 nhid 44 via 10.20.0.9 dev eth1 proto ospf metric 20
+   32.059938 NETLINK  [2026-12-01T18:14:55.439138] 10.255.0.2 nhid 44 via 10.20.0.9 dev eth1 proto ospf metric 20
+   32.059940 NETLINK  [2026-12-01T18:14:55.439140] 10.255.0.11 nhid 44 via 10.20.0.9 dev eth1 proto ospf metric 20
+   32.059941 NETLINK  [2026-12-01T18:14:55.439142] 10.255.0.13 nhid 44 via 10.20.0.9 dev eth1 proto ospf metric 20
+   32.355794 ICMP     [1796123695.734986] no answer yet for icmp_seq=160
+   32.356908 ICMP     [1796123695.736127] 64 bytes from 10.255.0.1: icmp_seq=161 ttl=64 time=1.10 ms
+   32.556975 ICMP     [1796123695.936163] 64 bytes from 10.255.0.1: icmp_seq=162 ttl=64 time=0.639 ms
+   32.762035 ICMP     [1796123696.141226] 64 bytes from 10.255.0.1: icmp_seq=163 ttl=64 time=2.18 ms
+   32.960894 ICMP     [1796123696.340099] 64 bytes from 10.255.0.1: icmp_seq=164 ttl=64 time=0.532 ms
+   33.164915 ICMP     [1796123696.544100] 64 bytes from 10.255.0.1: icmp_seq=165 ttl=64 time=1.11 ms
+   33.364932 ICMP     [1796123696.744131] 64 bytes from 10.255.0.1: icmp_seq=166 ttl=64 time=0.743 ms
+   33.570155 ICMP     [1796123696.949321] 64 bytes from 10.255.0.1: icmp_seq=167 ttl=64 time=2.28 ms
+   33.771088 ICMP     [1796123697.150270] 64 bytes from 10.255.0.1: icmp_seq=168 ttl=64 time=2.65 ms
+   33.969902 ICMP     [1796123697.349101] 64 bytes from 10.255.0.1: icmp_seq=169 ttl=64 time=0.503 ms
+   34.172950 ICMP     [1796123697.552142] 64 bytes from 10.255.0.1: icmp_seq=170 ttl=64 time=1.13 ms
+   34.374162 ICMP     [1796123697.753337] 64 bytes from 10.255.0.1: icmp_seq=171 ttl=64 time=1.90 ms
+   34.573892 ICMP     [1796123697.953099] 64 bytes from 10.255.0.1: icmp_seq=172 ttl=64 time=0.464 ms
+   34.776910 ICMP     [1796123698.156112] 64 bytes from 10.255.0.1: icmp_seq=173 ttl=64 time=1.10 ms
+   34.976920 ICMP     [1796123698.356120] 64 bytes from 10.255.0.1: icmp_seq=174 ttl=64 time=0.744 ms
+   35.182098 ICMP     [1796123698.561280] 64 bytes from 10.255.0.1: icmp_seq=175 ttl=64 time=2.23 ms
+   35.381007 ICMP     [1796123698.760212] 64 bytes from 10.255.0.1: icmp_seq=176 ttl=64 time=0.668 ms
+   35.584983 ICMP     [1796123698.964179] 64 bytes from 10.255.0.1: icmp_seq=177 ttl=64 time=1.14 ms
+   35.784921 ICMP     [1796123699.164120] 64 bytes from 10.255.0.1: icmp_seq=178 ttl=64 time=0.650 ms
+   35.990041 ICMP     [1796123699.369235] 64 bytes from 10.255.0.1: icmp_seq=179 ttl=64 time=2.22 ms
+   36.189018 ICMP     [1796123699.568157] 64 bytes from 10.255.0.1: icmp_seq=180 ttl=64 time=0.610 ms
+   36.393023 ICMP     [1796123699.772140] 64 bytes from 10.255.0.1: icmp_seq=181 ttl=64 time=1.14 ms
+   36.594065 ICMP     [1796123699.973267] 64 bytes from 10.255.0.1: icmp_seq=182 ttl=64 time=1.81 ms
+   36.794091 ICMP     [1796123700.173287] 64 bytes from 10.255.0.1: icmp_seq=183 ttl=64 time=0.753 ms
+   36.997966 ICMP     [1796123700.377157] 64 bytes from 10.255.0.1: icmp_seq=184 ttl=64 time=2.17 ms
+   37.197138 ICMP     [1796123700.576294] 64 bytes from 10.255.0.1: icmp_seq=185 ttl=64 time=0.814 ms
+   37.401958 ICMP     [1796123700.781142] 64 bytes from 10.255.0.1: icmp_seq=186 ttl=64 time=2.08 ms
+   37.600942 ICMP     [1796123700.980145] 64 bytes from 10.255.0.1: icmp_seq=187 ttl=64 time=0.741 ms
+   37.804911 ICMP     [1796123701.184122] 64 bytes from 10.255.0.1: icmp_seq=188 ttl=64 time=1.05 ms
+   38.004898 ICMP     [1796123701.384103] 64 bytes from 10.255.0.1: icmp_seq=189 ttl=64 time=0.676 ms
+   38.209962 ICMP     [1796123701.589151] 64 bytes from 10.255.0.1: icmp_seq=190 ttl=64 time=2.10 ms
+   38.408897 ICMP     [1796123701.788101] 64 bytes from 10.255.0.1: icmp_seq=191 ttl=64 time=0.618 ms
+   38.613070 ICMP     [1796123701.992253] 64 bytes from 10.255.0.1: icmp_seq=192 ttl=64 time=1.18 ms
+   38.812889 ICMP     [1796123702.192097] 64 bytes from 10.255.0.1: icmp_seq=193 ttl=64 time=0.518 ms
+   39.017949 ICMP     [1796123702.397139] 64 bytes from 10.255.0.1: icmp_seq=194 ttl=64 time=2.07 ms
+   39.216910 ICMP     [1796123702.596106] 64 bytes from 10.255.0.1: icmp_seq=195 ttl=64 time=0.629 ms
+   39.421967 ICMP     [1796123702.801161] 64 bytes from 10.255.0.1: icmp_seq=196 ttl=64 time=2.17 ms
+   39.621884 ICMP     [1796123703.001100] 64 bytes from 10.255.0.1: icmp_seq=197 ttl=64 time=1.65 ms
+   39.821986 ICMP     [1796123703.201158] 64 bytes from 10.255.0.1: icmp_seq=198 ttl=64 time=0.767 ms
+   40.025964 ICMP     [1796123703.405148] 64 bytes from 10.255.0.1: icmp_seq=199 ttl=64 time=2.12 ms
+   40.224894 ICMP     [1796123703.604095] 64 bytes from 10.255.0.1: icmp_seq=200 ttl=64 time=0.632 ms
+   40.433924 ICMP     [1796123703.813133] 64 bytes from 10.255.0.1: icmp_seq=201 ttl=64 time=2.09 ms
+   40.632917 ICMP     [1796123704.012125] 64 bytes from 10.255.0.1: icmp_seq=202 ttl=64 time=0.723 ms
+   40.837978 ICMP     [1796123704.217172] 64 bytes from 10.255.0.1: icmp_seq=203 ttl=64 time=2.10 ms
+   41.037957 ICMP     [1796123704.417160] 64 bytes from 10.255.0.1: icmp_seq=204 ttl=64 time=1.60 ms
+   41.237890 ICMP     [1796123704.617093] 64 bytes from 10.255.0.1: icmp_seq=205 ttl=64 time=0.602 ms
+   41.441900 ICMP     [1796123704.821102] 64 bytes from 10.255.0.1: icmp_seq=206 ttl=64 time=2.10 ms
+   41.642004 ICMP     [1796123705.021200] 64 bytes from 10.255.0.1: icmp_seq=207 ttl=64 time=1.78 ms
+   41.841938 ICMP     [1796123705.221128] 64 bytes from 10.255.0.1: icmp_seq=208 ttl=64 time=0.577 ms
+   42.045093 ICMP     [1796123705.424273] 64 bytes from 10.255.0.1: icmp_seq=209 ttl=64 time=1.14 ms
+   42.244980 ICMP     [1796123705.624175] 64 bytes from 10.255.0.1: icmp_seq=210 ttl=64 time=0.620 ms
+   42.448903 ICMP     [1796123705.828098] 64 bytes from 10.255.0.1: icmp_seq=211 ttl=64 time=0.857 ms
+   42.658210 ICMP     [1796123706.037394] 64 bytes from 10.255.0.1: icmp_seq=212 ttl=64 time=2.34 ms
+   42.859009 ICMP     [1796123706.238205] 64 bytes from 10.255.0.1: icmp_seq=213 ttl=64 time=2.42 ms
+   43.057922 ICMP     [1796123706.437116] 64 bytes from 10.255.0.1: icmp_seq=214 ttl=64 time=0.654 ms
+   43.260891 ICMP     [1796123706.640098] 64 bytes from 10.255.0.1: icmp_seq=215 ttl=64 time=1.05 ms
+   43.462130 ICMP     [1796123706.841319] 64 bytes from 10.255.0.1: icmp_seq=216 ttl=64 time=1.94 ms
+   43.663054 ICMP     [1796123707.042235] 64 bytes from 10.255.0.1: icmp_seq=217 ttl=64 time=1.57 ms
+   43.863010 ICMP     [1796123707.242191] 64 bytes from 10.255.0.1: icmp_seq=218 ttl=64 time=0.657 ms
+   44.069958 ICMP     [1796123707.449165] 64 bytes from 10.255.0.1: icmp_seq=219 ttl=64 time=2.06 ms
+   44.270032 ICMP     [1796123707.649230] 64 bytes from 10.255.0.1: icmp_seq=220 ttl=64 time=1.93 ms
+   44.470989 ICMP     [1796123707.850190] 64 bytes from 10.255.0.1: icmp_seq=221 ttl=64 time=1.64 ms
+   44.670958 ICMP     [1796123708.050148] 64 bytes from 10.255.0.1: icmp_seq=222 ttl=64 time=0.699 ms
+   44.876918 ICMP     [1796123708.256122] 64 bytes from 10.255.0.1: icmp_seq=223 ttl=64 time=1.17 ms
+   45.077033 ICMP     [1796123708.456236] 64 bytes from 10.255.0.1: icmp_seq=224 ttl=64 time=0.845 ms
+   45.282016 ICMP     [1796123708.661215] 64 bytes from 10.255.0.1: icmp_seq=225 ttl=64 time=2.22 ms
+   45.482087 ICMP     [1796123708.861262] 64 bytes from 10.255.0.1: icmp_seq=226 ttl=64 time=1.75 ms
+   45.681974 ICMP     [1796123709.061164] 64 bytes from 10.255.0.1: icmp_seq=227 ttl=64 time=0.596 ms
+   45.884929 ICMP     [1796123709.264133] 64 bytes from 10.255.0.1: icmp_seq=228 ttl=64 time=1.07 ms
+   46.085047 ICMP     [1796123709.464233] 64 bytes from 10.255.0.1: icmp_seq=229 ttl=64 time=0.824 ms
+   46.290073 ICMP     [1796123709.669273] 64 bytes from 10.255.0.1: icmp_seq=230 ttl=64 time=2.19 ms
+   46.490901 ICMP     [1796123709.870106] 64 bytes from 10.255.0.1: icmp_seq=231 ttl=64 time=2.46 ms
+   46.690004 ICMP     [1796123710.069198] 64 bytes from 10.255.0.1: icmp_seq=232 ttl=64 time=0.792 ms
+   46.893970 ICMP     [1796123710.273176] 64 bytes from 10.255.0.1: icmp_seq=233 ttl=64 time=2.15 ms
+   47.091922 ICMP     [1796123710.471132] 64 bytes from 10.255.0.1: icmp_seq=234 ttl=64 time=0.705 ms
+   47.296924 ICMP     [1796123710.676127] 64 bytes from 10.255.0.1: icmp_seq=235 ttl=64 time=1.09 ms
+   47.496918 ICMP     [1796123710.876130] 64 bytes from 10.255.0.1: icmp_seq=236 ttl=64 time=0.743 ms
+   47.701247 ICMP     [1796123711.080431] 64 bytes from 10.255.0.1: icmp_seq=237 ttl=64 time=1.44 ms
+   47.901912 ICMP     [1796123711.281113] 64 bytes from 10.255.0.1: icmp_seq=238 ttl=64 time=1.32 ms
+   48.101923 ICMP     [1796123711.481132] 64 bytes from 10.255.0.1: icmp_seq=239 ttl=64 time=0.760 ms
+   48.308902 ICMP     [1796123711.688108] 64 bytes from 10.255.0.1: icmp_seq=240 ttl=64 time=1.08 ms
+   48.509086 ICMP     [1796123711.888289] 64 bytes from 10.255.0.1: icmp_seq=241 ttl=64 time=0.906 ms
+   48.716907 ICMP     [1796123712.096115] 64 bytes from 10.255.0.1: icmp_seq=242 ttl=64 time=1.13 ms
+   48.917039 ICMP     [1796123712.296223] 64 bytes from 10.255.0.1: icmp_seq=243 ttl=64 time=0.828 ms
+   49.121899 ICMP     [1796123712.501108] 64 bytes from 10.255.0.1: icmp_seq=244 ttl=64 time=2.10 ms
+   49.320908 ICMP     [1796123712.700119] 64 bytes from 10.255.0.1: icmp_seq=245 ttl=64 time=0.698 ms
+   49.528921 ICMP     [1796123712.908130] 64 bytes from 10.255.0.1: icmp_seq=246 ttl=64 time=1.09 ms
+   49.729015 ICMP     [1796123713.108211] 64 bytes from 10.255.0.1: icmp_seq=247 ttl=64 time=0.763 ms
+   49.933918 ICMP     [1796123713.313127] 64 bytes from 10.255.0.1: icmp_seq=248 ttl=64 time=2.15 ms
+   50.133355 ICMP     [1796123713.512510] 64 bytes from 10.255.0.1: icmp_seq=249 ttl=64 time=1.08 ms
+   50.334962 ICMP     [1796123713.714169] 64 bytes from 10.255.0.1: icmp_seq=250 ttl=64 time=2.27 ms
+   50.533972 ICMP     [1796123713.913166] 64 bytes from 10.255.0.1: icmp_seq=251 ttl=64 time=0.739 ms
+   50.741965 ICMP     [1796123714.121148] 64 bytes from 10.255.0.1: icmp_seq=252 ttl=64 time=2.19 ms
+   50.940921 ICMP     [1796123714.320123] 64 bytes from 10.255.0.1: icmp_seq=253 ttl=64 time=0.713 ms
+   51.150122 ICMP     [1796123714.529311] 64 bytes from 10.255.0.1: icmp_seq=254 ttl=64 time=2.34 ms
+   51.351039 ICMP     [1796123714.730249] 64 bytes from 10.255.0.1: icmp_seq=255 ttl=64 time=2.54 ms
+   51.549895 ICMP     [1796123714.929106] 64 bytes from 10.255.0.1: icmp_seq=256 ttl=64 time=0.605 ms
+   51.753972 ICMP     [1796123715.133175] 64 bytes from 10.255.0.1: icmp_seq=257 ttl=64 time=2.16 ms
+   51.954178 ICMP     [1796123715.333357] 64 bytes from 10.255.0.1: icmp_seq=258 ttl=64 time=1.90 ms
+   52.154901 ICMP     [1796123715.534113] 64 bytes from 10.255.0.1: icmp_seq=259 ttl=64 time=1.49 ms
+   52.354899 ICMP     [1796123715.734108] 64 bytes from 10.255.0.1: icmp_seq=260 ttl=64 time=0.673 ms
+   52.558151 ICMP     [1796123715.937341] 64 bytes from 10.255.0.1: icmp_seq=261 ttl=64 time=2.29 ms
+   52.758121 ICMP     [1796123716.137318] 64 bytes from 10.255.0.1: icmp_seq=262 ttl=64 time=1.69 ms
+   52.958005 ICMP     [1796123716.337197] 64 bytes from 10.255.0.1: icmp_seq=263 ttl=64 time=0.610 ms
+   53.165991 ICMP     [1796123716.545193] 64 bytes from 10.255.0.1: icmp_seq=264 ttl=64 time=2.24 ms
+   53.366017 ICMP     [1796123716.745229] 64 bytes from 10.255.0.1: icmp_seq=265 ttl=64 time=1.77 ms
+   53.565930 ICMP     [1796123716.945134] 64 bytes from 10.255.0.1: icmp_seq=266 ttl=64 time=0.642 ms
+   53.772969 ICMP     [1796123717.152159] 64 bytes from 10.255.0.1: icmp_seq=267 ttl=64 time=1.19 ms
+   53.974047 ICMP     [1796123717.353258] 64 bytes from 10.255.0.1: icmp_seq=268 ttl=64 time=1.88 ms
+   54.175260 ICMP     [1796123717.554427] 64 bytes from 10.255.0.1: icmp_seq=269 ttl=64 time=1.84 ms
+   54.377124 ICMP     [1796123717.756332] 64 bytes from 10.255.0.1: icmp_seq=270 ttl=64 time=2.48 ms
+   54.575928 ICMP     [1796123717.955134] 64 bytes from 10.255.0.1: icmp_seq=271 ttl=64 time=0.514 ms
+   54.781138 ICMP     [1796123718.160324] 64 bytes from 10.255.0.1: icmp_seq=272 ttl=64 time=1.23 ms
+   54.983122 ICMP     [1796123718.362319] 64 bytes from 10.255.0.1: icmp_seq=273 ttl=64 time=2.54 ms
+   55.181887 ICMP     [1796123718.561095] 64 bytes from 10.255.0.1: icmp_seq=274 ttl=64 time=0.517 ms
+   55.386121 ICMP     [1796123718.765277] 64 bytes from 10.255.0.1: icmp_seq=275 ttl=64 time=2.28 ms
+   55.585996 ICMP     [1796123718.965199] 64 bytes from 10.255.0.1: icmp_seq=276 ttl=64 time=1.64 ms
+   55.785946 ICMP     [1796123719.165156] 64 bytes from 10.255.0.1: icmp_seq=277 ttl=64 time=0.627 ms
+   55.990019 ICMP     [1796123719.369221] 64 bytes from 10.255.0.1: icmp_seq=278 ttl=64 time=2.23 ms
+   56.190890 ICMP     [1796123719.570102] 64 bytes from 10.255.0.1: icmp_seq=279 ttl=64 time=2.53 ms
+   56.389891 ICMP     [1796123719.769097] 64 bytes from 10.255.0.1: icmp_seq=280 ttl=64 time=0.750 ms
+   56.596887 ICMP     [1796123719.976095] 64 bytes from 10.255.0.1: icmp_seq=281 ttl=64 time=1.12 ms
+   56.796895 ICMP     [1796123720.176102] 64 bytes from 10.255.0.1: icmp_seq=282 ttl=64 time=0.516 ms
+   57.000921 ICMP     [1796123720.380125] 64 bytes from 10.255.0.1: icmp_seq=283 ttl=64 time=1.09 ms
+   57.200980 ICMP     [1796123720.580170] 64 bytes from 10.255.0.1: icmp_seq=284 ttl=64 time=0.673 ms
+   57.405891 ICMP     [1796123720.785102] 64 bytes from 10.255.0.1: icmp_seq=285 ttl=64 time=2.08 ms
+   57.604895 ICMP     [1796123720.984105] 64 bytes from 10.255.0.1: icmp_seq=286 ttl=64 time=0.751 ms
+   57.808878 ICMP     [1796123721.188088] 64 bytes from 10.255.0.1: icmp_seq=287 ttl=64 time=1.08 ms
+   58.008896 ICMP     [1796123721.388104] 64 bytes from 10.255.0.1: icmp_seq=288 ttl=64 time=0.765 ms
+   58.216959 ICMP     [1796123721.596161] 64 bytes from 10.255.0.1: icmp_seq=289 ttl=64 time=1.13 ms
+   58.417096 ICMP     [1796123721.796295] 64 bytes from 10.255.0.1: icmp_seq=290 ttl=64 time=0.857 ms
+   58.620910 ICMP     [1796123722.000122] 64 bytes from 10.255.0.1: icmp_seq=291 ttl=64 time=1.13 ms
+   58.822118 ICMP     [1796123722.201312] 64 bytes from 10.255.0.1: icmp_seq=292 ttl=64 time=1.89 ms
+   59.021931 ICMP     [1796123722.401143] 64 bytes from 10.255.0.1: icmp_seq=293 ttl=64 time=0.522 ms
+   59.224889 ICMP     [1796123722.604105] 64 bytes from 10.255.0.1: icmp_seq=294 ttl=64 time=1.08 ms
+   59.426158 ICMP     [1796123722.805334] 64 bytes from 10.255.0.1: icmp_seq=295 ttl=64 time=2.06 ms
+   59.625996 ICMP     [1796123723.005175] 64 bytes from 10.255.0.1: icmp_seq=296 ttl=64 time=1.56 ms
+   59.825921 ICMP     [1796123723.205126] 64 bytes from 10.255.0.1: icmp_seq=297 ttl=64 time=0.677 ms
+   60.028988 ICMP     [1796123723.408189] 64 bytes from 10.255.0.1: icmp_seq=298 ttl=64 time=1.14 ms
+   60.228943 ICMP     [1796123723.608147] 64 bytes from 10.255.0.1: icmp_seq=299 ttl=64 time=0.697 ms
+   60.432897 ICMP     [1796123723.812107] 64 bytes from 10.255.0.1: icmp_seq=300 ttl=64 time=1.09 ms
+   60.633054 ICMP     [1796123724.012236] 64 bytes from 10.255.0.1: icmp_seq=301 ttl=64 time=0.760 ms
+   60.836867 ICMP     [1796123724.216080] 64 bytes from 10.255.0.1: icmp_seq=302 ttl=64 time=1.11 ms
+   61.038007 ICMP     [1796123724.417194] 64 bytes from 10.255.0.1: icmp_seq=303 ttl=64 time=1.86 ms
+   61.237919 ICMP     [1796123724.617116] 64 bytes from 10.255.0.1: icmp_seq=304 ttl=64 time=0.656 ms
+   61.446040 ICMP     [1796123724.825193] 64 bytes from 10.255.0.1: icmp_seq=305 ttl=64 time=2.16 ms
+   61.644964 ICMP     [1796123725.024159] 64 bytes from 10.255.0.1: icmp_seq=306 ttl=64 time=0.684 ms
+   61.849980 ICMP     [1796123725.229167] 64 bytes from 10.255.0.1: icmp_seq=307 ttl=64 time=2.12 ms
+   62.048988 ICMP     [1796123725.428176] 64 bytes from 10.255.0.1: icmp_seq=308 ttl=64 time=0.736 ms
+   62.252940 ICMP     [1796123725.632134] 64 bytes from 10.255.0.1: icmp_seq=309 ttl=64 time=1.17 ms
+   62.453086 ICMP     [1796123725.832242] 64 bytes from 10.255.0.1: icmp_seq=310 ttl=64 time=0.832 ms
+   62.656973 ICMP     [1796123726.036150] 64 bytes from 10.255.0.1: icmp_seq=311 ttl=64 time=1.11 ms
+   62.857096 ICMP     [1796123726.236280] 64 bytes from 10.255.0.1: icmp_seq=312 ttl=64 time=0.823 ms
+   63.065967 ICMP     [1796123726.445121] 64 bytes from 10.255.0.1: icmp_seq=313 ttl=64 time=2.04 ms
+   63.265007 ICMP     [1796123726.644200] 64 bytes from 10.255.0.1: icmp_seq=314 ttl=64 time=0.767 ms
+   63.468989 ICMP     [1796123726.848171] 64 bytes from 10.255.0.1: icmp_seq=315 ttl=64 time=1.19 ms
+   63.668893 ICMP     [1796123727.048093] 64 bytes from 10.255.0.1: icmp_seq=316 ttl=64 time=0.606 ms
+   63.878001 ICMP     [1796123727.257179] 64 bytes from 10.255.0.1: icmp_seq=317 ttl=64 time=2.21 ms
+   64.078163 ICMP     [1796123727.457331] 64 bytes from 10.255.0.1: icmp_seq=318 ttl=64 time=1.67 ms
+   64.278904 ICMP     [1796123727.658104] 64 bytes from 10.255.0.1: icmp_seq=319 ttl=64 time=1.44 ms
+   64.478909 ICMP     [1796123727.858108] 64 bytes from 10.255.0.1: icmp_seq=320 ttl=64 time=0.747 ms
+   64.680885 ICMP     [1796123728.060087] 64 bytes from 10.255.0.1: icmp_seq=321 ttl=64 time=1.09 ms
+   64.880962 ICMP     [1796123728.260159] 64 bytes from 10.255.0.1: icmp_seq=322 ttl=64 time=0.804 ms
+   65.085914 ICMP     [1796123728.465114] 64 bytes from 10.255.0.1: icmp_seq=323 ttl=64 time=2.09 ms
+   65.284884 ICMP     [1796123728.664093] 64 bytes from 10.255.0.1: icmp_seq=324 ttl=64 time=0.693 ms
+   65.490005 ICMP     [1796123728.869186] 64 bytes from 10.255.0.1: icmp_seq=325 ttl=64 time=2.16 ms
+   65.688900 ICMP     [1796123729.068103] 64 bytes from 10.255.0.1: icmp_seq=326 ttl=64 time=0.654 ms
+   65.897210 ICMP     [1796123729.276376] 64 bytes from 10.255.0.1: icmp_seq=327 ttl=64 time=1.36 ms
+   66.099108 ICMP     [1796123729.478270] 64 bytes from 10.255.0.1: icmp_seq=328 ttl=64 time=2.52 ms
+   66.299940 ICMP     [1796123729.679143] 64 bytes from 10.255.0.1: icmp_seq=329 ttl=64 time=2.52 ms
+   66.498971 ICMP     [1796123729.878175] 64 bytes from 10.255.0.1: icmp_seq=330 ttl=64 time=0.665 ms
+   66.700898 ICMP     [1796123730.080101] 64 bytes from 10.255.0.1: icmp_seq=331 ttl=64 time=1.09 ms
+   66.901165 ICMP     [1796123730.280357] 64 bytes from 10.255.0.1: icmp_seq=332 ttl=64 time=0.976 ms
+   67.101994 ICMP     [1796123730.481186] 64 bytes from 10.255.0.1: icmp_seq=333 ttl=64 time=1.49 ms
+   67.301982 ICMP     [1796123730.681158] 64 bytes from 10.255.0.1: icmp_seq=334 ttl=64 time=0.629 ms
+   67.508947 ICMP     [1796123730.888142] 64 bytes from 10.255.0.1: icmp_seq=335 ttl=64 time=1.17 ms
+   67.709103 ICMP     [1796123731.088286] 64 bytes from 10.255.0.1: icmp_seq=336 ttl=64 time=0.787 ms
+   67.916910 ICMP     [1796123731.296115] 64 bytes from 10.255.0.1: icmp_seq=337 ttl=64 time=1.11 ms
+   68.117050 ICMP     [1796123731.496251] 64 bytes from 10.255.0.1: icmp_seq=338 ttl=64 time=0.759 ms
+   68.321999 ICMP     [1796123731.701187] 64 bytes from 10.255.0.1: icmp_seq=339 ttl=64 time=2.04 ms
+   68.521055 ICMP     [1796123731.900211] 64 bytes from 10.255.0.1: icmp_seq=340 ttl=64 time=0.756 ms
+   68.730078 ICMP     [1796123732.109254] 64 bytes from 10.255.0.1: icmp_seq=341 ttl=64 time=2.22 ms
+   68.929025 ICMP     [1796123732.308215] 64 bytes from 10.255.0.1: icmp_seq=342 ttl=64 time=0.662 ms
+   69.133002 ICMP     [1796123732.512196] 64 bytes from 10.255.0.1: icmp_seq=343 ttl=64 time=1.15 ms
+   69.332898 ICMP     [1796123732.712098] 64 bytes from 10.255.0.1: icmp_seq=344 ttl=64 time=0.650 ms
+   69.541937 ICMP     [1796123732.921138] 64 bytes from 10.255.0.1: icmp_seq=345 ttl=64 time=2.17 ms
+   69.740975 ICMP     [1796123733.120162] 64 bytes from 10.255.0.1: icmp_seq=346 ttl=64 time=0.709 ms
+   69.944935 ICMP     [1796123733.324134] 64 bytes from 10.255.0.1: icmp_seq=347 ttl=64 time=1.11 ms
+   70.144910 ICMP     [1796123733.524106] 64 bytes from 10.255.0.1: icmp_seq=348 ttl=64 time=0.654 ms
+   70.349929 ICMP     [1796123733.729137] 64 bytes from 10.255.0.1: icmp_seq=349 ttl=64 time=2.13 ms
+   70.548896 ICMP     [1796123733.928104] 64 bytes from 10.255.0.1: icmp_seq=350 ttl=64 time=0.708 ms
+   70.754118 ICMP     [1796123734.133317] 64 bytes from 10.255.0.1: icmp_seq=351 ttl=64 time=2.24 ms
+   70.954936 ICMP     [1796123734.334130] 64 bytes from 10.255.0.1: icmp_seq=352 ttl=64 time=2.34 ms
+   71.153901 ICMP     [1796123734.533103] 64 bytes from 10.255.0.1: icmp_seq=353 ttl=64 time=0.719 ms
+   71.357946 ICMP     [1796123734.737149] 64 bytes from 10.255.0.1: icmp_seq=354 ttl=64 time=2.05 ms
+   71.557183 ICMP     [1796123734.936364] 64 bytes from 10.255.0.1: icmp_seq=355 ttl=64 time=0.933 ms
+   71.756968 ICMP     [1796123735.136176] 64 bytes from 10.255.0.1: icmp_seq=356 ttl=64 time=0.545 ms
+   71.960920 ICMP     [1796123735.340123] 64 bytes from 10.255.0.1: icmp_seq=357 ttl=64 time=1.06 ms
+   72.161090 ICMP     [1796123735.540266] 64 bytes from 10.255.0.1: icmp_seq=358 ttl=64 time=0.876 ms
+   72.364982 ICMP     [1796123735.744188] 64 bytes from 10.255.0.1: icmp_seq=359 ttl=64 time=1.14 ms
+   72.564896 ICMP     [1796123735.944095] 64 bytes from 10.255.0.1: icmp_seq=360 ttl=64 time=0.646 ms
+   72.769929 ICMP     [1796123736.149130] 64 bytes from 10.255.0.1: icmp_seq=361 ttl=64 time=2.09 ms
+   72.968987 ICMP     [1796123736.348188] 64 bytes from 10.255.0.1: icmp_seq=362 ttl=64 time=0.684 ms
+   73.176987 ICMP     [1796123736.556189] 64 bytes from 10.255.0.1: icmp_seq=363 ttl=64 time=1.24 ms
+   73.377944 ICMP     [1796123736.757150] 64 bytes from 10.255.0.1: icmp_seq=364 ttl=64 time=1.64 ms
+   73.579157 ICMP     [1796123736.958313] 64 bytes from 10.255.0.1: icmp_seq=365 ttl=64 time=1.97 ms
+   73.780178 ICMP     [1796123737.159366] 64 bytes from 10.255.0.1: icmp_seq=366 ttl=64 time=2.73 ms
+   73.981143 ICMP     [1796123737.360336] 64 bytes from 10.255.0.1: icmp_seq=367 ttl=64 time=2.70 ms
+   74.180973 ICMP     [1796123737.560172] 64 bytes from 10.255.0.1: icmp_seq=368 ttl=64 time=1.51 ms
+   74.380960 ICMP     [1796123737.760160] 64 bytes from 10.255.0.1: icmp_seq=369 ttl=64 time=0.696 ms
+   74.589900 ICMP     [1796123737.969106] 64 bytes from 10.255.0.1: icmp_seq=370 ttl=64 time=2.05 ms
+   74.788908 ICMP     [1796123738.168106] 64 bytes from 10.255.0.1: icmp_seq=371 ttl=64 time=0.698 ms
+   74.992890 ICMP     [1796123738.372095] 64 bytes from 10.255.0.1: icmp_seq=372 ttl=64 time=1.08 ms
+   75.192935 ICMP     [1796123738.572141] 64 bytes from 10.255.0.1: icmp_seq=373 ttl=64 time=0.659 ms
+   75.396889 ICMP     [1796123738.776093] 64 bytes from 10.255.0.1: icmp_seq=374 ttl=64 time=1.07 ms
+   75.596894 ICMP     [1796123738.976096] 64 bytes from 10.255.0.1: icmp_seq=375 ttl=64 time=0.702 ms
+   75.806076 ICMP     [1796123739.185255] 64 bytes from 10.255.0.1: icmp_seq=376 ttl=64 time=2.21 ms
+   76.004995 ICMP     [1796123739.384199] 64 bytes from 10.255.0.1: icmp_seq=377 ttl=64 time=0.679 ms
+   76.208902 ICMP     [1796123739.588103] 64 bytes from 10.255.0.1: icmp_seq=378 ttl=64 time=1.10 ms
+   76.409998 ICMP     [1796123739.789184] 64 bytes from 10.255.0.1: icmp_seq=379 ttl=64 time=1.81 ms
+   76.609980 ICMP     [1796123739.989173] 64 bytes from 10.255.0.1: icmp_seq=380 ttl=64 time=0.718 ms
+   76.812929 ICMP     [1796123740.192132] 64 bytes from 10.255.0.1: icmp_seq=381 ttl=64 time=1.13 ms
+   77.013011 ICMP     [1796123740.392190] 64 bytes from 10.255.0.1: icmp_seq=382 ttl=64 time=0.770 ms
+   77.221908 ICMP     [1796123740.601105] 64 bytes from 10.255.0.1: icmp_seq=383 ttl=64 time=2.03 ms
+   77.420945 ICMP     [1796123740.800129] 64 bytes from 10.255.0.1: icmp_seq=384 ttl=64 time=0.739 ms
+   77.625915 ICMP     [1796123741.005125] 64 bytes from 10.255.0.1: icmp_seq=385 ttl=64 time=2.12 ms
+   77.826029 ICMP     [1796123741.205221] 64 bytes from 10.255.0.1: icmp_seq=386 ttl=64 time=1.81 ms
+   78.025966 ICMP     [1796123741.405149] 64 bytes from 10.255.0.1: icmp_seq=387 ttl=64 time=0.655 ms
+   78.228970 ICMP     [1796123741.608168] 64 bytes from 10.255.0.1: icmp_seq=388 ttl=64 time=1.14 ms
+   78.428903 ICMP     [1796123741.808106] 64 bytes from 10.255.0.1: icmp_seq=389 ttl=64 time=0.643 ms
+   78.632956 ICMP     [1796123742.012156] 64 bytes from 10.255.0.1: icmp_seq=390 ttl=64 time=1.11 ms
+   78.833979 ICMP     [1796123742.213176] 64 bytes from 10.255.0.1: icmp_seq=391 ttl=64 time=1.75 ms
+   79.034153 ICMP     [1796123742.413339] 64 bytes from 10.255.0.1: icmp_seq=392 ttl=64 time=0.839 ms
+   79.237919 ICMP     [1796123742.617123] 64 bytes from 10.255.0.1: icmp_seq=393 ttl=64 time=2.06 ms
+   79.436944 ICMP     [1796123742.816146] 64 bytes from 10.255.0.1: icmp_seq=394 ttl=64 time=0.760 ms
+   79.640897 ICMP     [1796123743.020107] 64 bytes from 10.255.0.1: icmp_seq=395 ttl=64 time=1.08 ms
+   79.840896 ICMP     [1796123743.220102] 64 bytes from 10.255.0.1: icmp_seq=396 ttl=64 time=0.738 ms
+   80.045006 ICMP     [1796123743.424204] 64 bytes from 10.255.0.1: icmp_seq=397 ttl=64 time=1.25 ms
+   80.245879 ICMP     [1796123743.625081] 64 bytes from 10.255.0.1: icmp_seq=398 ttl=64 time=1.55 ms
+   80.447246 ICMP     [1796123743.826424] 64 bytes from 10.255.0.1: icmp_seq=399 ttl=64 time=2.04 ms
+   80.646913 ICMP     [1796123744.026122] 64 bytes from 10.255.0.1: icmp_seq=400 ttl=64 time=1.43 ms
+   80.848320 ICMP     [1796123744.227495] 64 bytes from 10.255.0.1: icmp_seq=401 ttl=64 time=2.07 ms
+   81.048028 ICMP     [1796123744.427233] 64 bytes from 10.255.0.1: icmp_seq=402 ttl=64 time=1.42 ms
+   81.247917 ICMP     [1796123744.627124] 64 bytes from 10.255.0.1: icmp_seq=403 ttl=64 time=0.603 ms
+   81.456889 ICMP     [1796123744.836094] 64 bytes from 10.255.0.1: icmp_seq=404 ttl=64 time=1.15 ms
+   81.658027 ICMP     [1796123745.037210] 64 bytes from 10.255.0.1: icmp_seq=405 ttl=64 time=1.84 ms
+   81.857932 ICMP     [1796123745.237121] 64 bytes from 10.255.0.1: icmp_seq=406 ttl=64 time=0.651 ms
+   82.060894 ICMP     [1796123745.440103] 64 bytes from 10.255.0.1: icmp_seq=407 ttl=64 time=1.14 ms
+   82.260925 ICMP     [1796123745.640119] 64 bytes from 10.255.0.1: icmp_seq=408 ttl=64 time=0.762 ms
+   82.465909 ICMP     [1796123745.845115] 64 bytes from 10.255.0.1: icmp_seq=409 ttl=64 time=2.15 ms
+   82.667518 ICMP     [1796123746.046721] 64 bytes from 10.255.0.1: icmp_seq=410 ttl=64 time=3.32 ms
+   82.865900 ICMP     [1796123746.245108] 64 bytes from 10.255.0.1: icmp_seq=411 ttl=64 time=1.10 ms
+   83.066918 ICMP     [1796123746.446127] 64 bytes from 10.255.0.1: icmp_seq=412 ttl=64 time=1.65 ms
+   83.266886 ICMP     [1796123746.646092] 64 bytes from 10.255.0.1: icmp_seq=413 ttl=64 time=0.711 ms
+   83.469958 ICMP     [1796123746.849159] 64 bytes from 10.255.0.1: icmp_seq=414 ttl=64 time=2.14 ms
+   83.669942 ICMP     [1796123747.049151] 64 bytes from 10.255.0.1: icmp_seq=415 ttl=64 time=1.72 ms
+   83.869955 ICMP     [1796123747.249154] 64 bytes from 10.255.0.1: icmp_seq=416 ttl=64 time=0.748 ms
+   84.077917 ICMP     [1796123747.457121] 64 bytes from 10.255.0.1: icmp_seq=417 ttl=64 time=2.12 ms
+   84.277895 ICMP     [1796123747.657102] 64 bytes from 10.255.0.1: icmp_seq=418 ttl=64 time=1.72 ms
+   84.477888 ICMP     [1796123747.857085] 64 bytes from 10.255.0.1: icmp_seq=419 ttl=64 time=0.735 ms
+   84.682067 ICMP     [1796123748.061261] 64 bytes from 10.255.0.1: icmp_seq=420 ttl=64 time=2.23 ms
+   84.881059 ICMP     [1796123748.260246] 64 bytes from 10.255.0.1: icmp_seq=421 ttl=64 time=0.702 ms
+   85.086026 ICMP     [1796123748.465225] 64 bytes from 10.255.0.1: icmp_seq=422 ttl=64 time=2.09 ms
+   85.284975 ICMP     [1796123748.664168] 64 bytes from 10.255.0.1: icmp_seq=423 ttl=64 time=0.603 ms
+   85.494024 ICMP     [1796123748.873216] 64 bytes from 10.255.0.1: icmp_seq=424 ttl=64 time=2.19 ms
+   85.692908 ICMP     [1796123749.072113] 64 bytes from 10.255.0.1: icmp_seq=425 ttl=64 time=0.631 ms
+   85.897962 ICMP     [1796123749.277167] 64 bytes from 10.255.0.1: icmp_seq=426 ttl=64 time=2.18 ms
+   86.096953 ICMP     [1796123749.476144] 64 bytes from 10.255.0.1: icmp_seq=427 ttl=64 time=0.682 ms
+   86.301918 ICMP     [1796123749.681130] 64 bytes from 10.255.0.1: icmp_seq=428 ttl=64 time=2.14 ms
+   86.500919 ICMP     [1796123749.880120] 64 bytes from 10.255.0.1: icmp_seq=429 ttl=64 time=0.720 ms
+   86.706082 ICMP     [1796123750.085274] 64 bytes from 10.255.0.1: icmp_seq=430 ttl=64 time=2.21 ms
+   86.904889 ICMP     [1796123750.284098] 64 bytes from 10.255.0.1: icmp_seq=431 ttl=64 time=0.535 ms
+   87.109924 ICMP     [1796123750.489130] 64 bytes from 10.255.0.1: icmp_seq=432 ttl=64 time=2.15 ms
+   87.309012 ICMP     [1796123750.688190] 64 bytes from 10.255.0.1: icmp_seq=433 ttl=64 time=0.683 ms
+   87.514067 ICMP     [1796123750.893270] 64 bytes from 10.255.0.1: icmp_seq=434 ttl=64 time=2.25 ms
+   87.712895 ICMP     [1796123751.092105] 64 bytes from 10.255.0.1: icmp_seq=435 ttl=64 time=0.577 ms
+   87.916890 ICMP     [1796123751.296101] 64 bytes from 10.255.0.1: icmp_seq=436 ttl=64 time=1.12 ms
+   88.117961 ICMP     [1796123751.497173] 64 bytes from 10.255.0.1: icmp_seq=437 ttl=64 time=1.66 ms
+   88.318893 ICMP     [1796123751.698098] 64 bytes from 10.255.0.1: icmp_seq=438 ttl=64 time=1.67 ms
+   88.520240 ICMP     [1796123751.899409] 64 bytes from 10.255.0.1: icmp_seq=439 ttl=64 time=1.96 ms
+   88.719959 ICMP     [1796123752.099167] 64 bytes from 10.255.0.1: icmp_seq=440 ttl=64 time=1.49 ms
+   88.920017 ICMP     [1796123752.299226] 64 bytes from 10.255.0.1: icmp_seq=441 ttl=64 time=0.806 ms
+   89.125999 ICMP     [1796123752.505193] 64 bytes from 10.255.0.1: icmp_seq=442 ttl=64 time=2.22 ms
+   89.326136 ICMP     [1796123752.705340] 64 bytes from 10.255.0.1: icmp_seq=443 ttl=64 time=1.64 ms
+   89.526178 ICMP     [1796123752.905353] 64 bytes from 10.255.0.1: icmp_seq=444 ttl=64 time=0.735 ms
+   89.729071 ICMP     [1796123753.108261] 64 bytes from 10.255.0.1: icmp_seq=445 ttl=64 time=1.19 ms
+   89.929272 ICMP     [1796123753.308435] 64 bytes from 10.255.0.1: icmp_seq=446 ttl=64 time=0.876 ms
+   90.133032 ICMP     [1796123753.512223] 64 bytes from 10.255.0.1: icmp_seq=447 ttl=64 time=1.25 ms
+   90.332972 ICMP     [1796123753.712168] 64 bytes from 10.255.0.1: icmp_seq=448 ttl=64 time=0.680 ms
+   90.538135 ICMP     [1796123753.917305] 64 bytes from 10.255.0.1: icmp_seq=449 ttl=64 time=2.27 ms
+   90.737983 ICMP     [1796123754.117177] 64 bytes from 10.255.0.1: icmp_seq=450 ttl=64 time=1.57 ms
+   90.936538 ICMP     
+   90.936589 ICMP     --- 10.255.0.1 ping statistics ---
+   90.936596 ICMP     450 packets transmitted, 444 received, 1.33333% packet loss, time 90682ms
+   90.936607 ICMP     rtt min/avg/max/mdev = 0.440/1.410/41.388/2.004 ms
+   90.948093 ICMP     exit status: 0
+   90.948119 PHASE    FINAL
+   90.948130 COMMAND  nsenter -t 5999 -n -- ip route get 10.255.0.1 from 10.255.0.12
+   90.949678 OUTPUT   10.255.0.1 from 10.255.0.12 via 10.20.0.9 dev eth1 uid 0 
+   90.949696 OUTPUT       cache 
+   90.949700 EXIT     0
+   90.949711 COMMAND  docker exec clab-m3-multi-site-br-02 vtysh -c 'show ip ospf neighbor' -c 'show ip route 10.255.0.1/32' -c 'show ip route 10.255.0.13/32'
+   90.982068 OUTPUT   
+   90.982092 OUTPUT   Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+   90.982095 OUTPUT   10.255.0.2        1 Full/-          2h06m51s          39.369s 10.20.0.21      eth2:10.20.0.22                      0     0     0
+   90.982097 OUTPUT   10.255.0.1        1 Full/-          1m00s             39.836s 10.20.0.9       eth1:10.20.0.10                      0     0     0
+   90.982099 OUTPUT   
+   90.982100 OUTPUT   Routing entry for 10.255.0.1/32
+   90.982102 OUTPUT     Known via "ospf", distance 110, metric 10, best
+   90.982104 OUTPUT     Last update 00:00:59 ago
+   90.982105 OUTPUT     Flags: Selected 
+   90.982107 OUTPUT     Status: Installed 
+   90.982108 OUTPUT     * 10.20.0.9, via eth1, weight 1
+   90.982110 OUTPUT   
+   90.982111 OUTPUT   Routing entry for 10.255.0.13/32
+   90.982113 OUTPUT     Known via "ospf", distance 110, metric 20, best
+   90.982114 OUTPUT     Last update 00:00:59 ago
+   90.982115 OUTPUT     Flags: Selected 
+   90.982117 OUTPUT     Status: Installed 
+   90.982118 OUTPUT     * 10.20.0.9, via eth1, weight 1
+   90.982120 OUTPUT   
+   90.982122 EXIT     0
+   90.982145 CLOCK    2026-12-01T18:15:54.361380+07:00
