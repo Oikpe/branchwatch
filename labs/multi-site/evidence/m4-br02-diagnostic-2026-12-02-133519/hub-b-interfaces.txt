@@ -1,0 +1,6 @@
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: eth0@if8: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default \    link/ether c2:2e:d0:bf:59:40 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+15: eth1@if14: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default \    link/ether aa:c1:ab:c0:b9:58 brd ff:ff:ff:ff:ff:ff link-netns clab-m3-multi-site-hub-a\    altname clab-o-2dd6bfb70c07280b
+18: eth3@if19: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default \    link/ether aa:c1:ab:87:20:f1 brd ff:ff:ff:ff:ff:ff link-netns clab-m3-multi-site-br-02\    altname clab-o-8a6bbae7640c6e5b
+21: eth2@if20: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default \    link/ether aa:c1:ab:3b:55:c7 brd ff:ff:ff:ff:ff:ff link-netns clab-m3-multi-site-br-01\    altname clab-o-872b1060c4d09773
+22: eth4@if23: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default \    link/ether aa:c1:ab:e8:af:5b brd ff:ff:ff:ff:ff:ff link-netns clab-m3-multi-site-br-03\    altname clab-o-01adcea36eb7820e
