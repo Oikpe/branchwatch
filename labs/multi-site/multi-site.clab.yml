@@ -39,6 +39,18 @@ topology:
       kind: frr
       startup-config: configs/br-03.conf
 
+    br-04:
+      kind: frr
+      startup-config: configs/br-04.conf
+
+    br-05:
+      kind: frr
+      startup-config: configs/br-05.conf
+
+    br-06:
+      kind: frr
+      startup-config: configs/br-06.conf
+
   links:
     - endpoints: ["hub-a:ethernet-1/1", "hub-b:eth1"]
       mtu: 9500
@@ -59,4 +71,22 @@ topology:
       mtu: 1500
 
     - endpoints: ["hub-b:eth4", "br-03:eth2"]
+      mtu: 1500
+
+    - endpoints: ["hub-a:ethernet-1/5", "br-04:eth1"]
+      mtu: 9500
+
+    - endpoints: ["hub-a:ethernet-1/6", "br-05:eth1"]
+      mtu: 9500
+
+    - endpoints: ["hub-a:ethernet-1/7", "br-06:eth1"]
+      mtu: 9500
+
+    - endpoints: ["hub-b:eth5", "br-04:eth2"]
+      mtu: 1500
+
+    - endpoints: ["hub-b:eth6", "br-05:eth2"]
+      mtu: 1500
+
+    - endpoints: ["hub-b:eth7", "br-06:eth2"]
       mtu: 1500
