@@ -1,0 +1,52 @@
+BFD Peers:
+	peer 10.20.0.9 local-address 10.20.0.10 vrf default interface eth1
+		ID: 3408413003
+		Remote ID: 16385
+		Active mode
+		Status: up
+		Uptime: 1 minute(s), 13 second(s)
+		Diagnostics: ok
+		Remote diagnostics: ok
+		Peer Type: dynamic
+		RTT min/avg/max: 0/0/0 usec
+		Profile: br02-primary
+		Local timers:
+			Detect-multiplier: 3
+			Receive interval: 1000ms
+			Transmission interval: 1000ms
+			Transmission interval (actual with jitter): 850ms
+			Detection timeout: 3000ms
+			Echo receive interval: 50ms
+			Echo transmission interval: disabled
+		Remote timers:
+			Detect-multiplier: 3
+			Receive interval: 1000ms
+			Transmission interval: 1000ms
+			Echo receive interval: disabled
+
+=== POST-TRIAL ===
+BFD Peers:
+	peer 10.20.0.9 local-address 10.20.0.10 vrf default interface eth1
+		ID: 2470765251
+		Remote ID: 16386
+		Active mode
+		Status: up
+		Uptime: 57 second(s)
+		Diagnostics: ok
+		Remote diagnostics: ok
+		Peer Type: dynamic
+		RTT min/avg/max: 0/0/0 usec
+		Profile: br02-primary
+		Local timers:
+			Detect-multiplier: 3
+			Receive interval: 1000ms
+			Transmission interval: 1000ms
+			Transmission interval (actual with jitter): 930ms
+			Detection timeout: 3000ms
+			Echo receive interval: 50ms
+			Echo transmission interval: disabled
+		Remote timers:
+			Detect-multiplier: 3
+			Receive interval: 1000ms
+			Transmission interval: 1000ms
+			Echo receive interval: disabled

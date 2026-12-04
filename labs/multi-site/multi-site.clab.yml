@@ -29,6 +29,9 @@ topology:
       startup-config: configs/br-01.conf
 
     br-02:
+      daemons:
+        - ospfd
+        - bfdd
       kind: frr
       startup-config: configs/br-02.conf
 
