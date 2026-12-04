@@ -51,6 +51,83 @@ topology:
       kind: frr
       startup-config: configs/br-06.conf
 
+    inventory:
+      kind: linux
+      image: branchwatch-endpoint:0.1
+      image-pull-policy: Never
+      network-mode: none
+      cmd: python -u /opt/branchwatch/inventory.py
+      exec:
+        - ip link set dev eth1 up
+        - ip address replace 10.30.0.10/24 dev eth1
+        - ip route replace default via 10.30.0.1 dev eth1
+
+    client-01:
+      kind: linux
+      image: branchwatch-endpoint:0.1
+      image-pull-policy: Never
+      network-mode: none
+      cmd: sleep 2147483647
+      exec:
+        - ip link set dev eth1 up
+        - ip address replace 10.30.1.10/24 dev eth1
+        - ip route replace default via 10.30.1.1 dev eth1
+
+    client-02:
+      kind: linux
+      image: branchwatch-endpoint:0.1
+      image-pull-policy: Never
+      network-mode: none
+      cmd: sleep 2147483647
+      exec:
+        - ip link set dev eth1 up
+        - ip address replace 10.30.2.10/24 dev eth1
+        - ip route replace default via 10.30.2.1 dev eth1
+
+    client-03:
+      kind: linux
+      image: branchwatch-endpoint:0.1
+      image-pull-policy: Never
+      network-mode: none
+      cmd: sleep 2147483647
+      exec:
+        - ip link set dev eth1 up
+        - ip address replace 10.30.3.10/24 dev eth1
+        - ip route replace default via 10.30.3.1 dev eth1
+
+    client-04:
+      kind: linux
+      image: branchwatch-endpoint:0.1
+      image-pull-policy: Never
+      network-mode: none
+      cmd: sleep 2147483647
+      exec:
+        - ip link set dev eth1 up
+        - ip address replace 10.30.4.10/24 dev eth1
+        - ip route replace default via 10.30.4.1 dev eth1
+
+    client-05:
+      kind: linux
+      image: branchwatch-endpoint:0.1
+      image-pull-policy: Never
+      network-mode: none
+      cmd: sleep 2147483647
+      exec:
+        - ip link set dev eth1 up
+        - ip address replace 10.30.5.10/24 dev eth1
+        - ip route replace default via 10.30.5.1 dev eth1
+
+    client-06:
+      kind: linux
+      image: branchwatch-endpoint:0.1
+      image-pull-policy: Never
+      network-mode: none
+      cmd: sleep 2147483647
+      exec:
+        - ip link set dev eth1 up
+        - ip address replace 10.30.6.10/24 dev eth1
+        - ip route replace default via 10.30.6.1 dev eth1
+
   links:
     - endpoints: ["hub-a:ethernet-1/1", "hub-b:eth1"]
       mtu: 9500
@@ -89,4 +166,25 @@ topology:
       mtu: 1500
 
     - endpoints: ["hub-b:eth7", "br-06:eth2"]
+      mtu: 1500
+
+    - endpoints: ["hub-b:eth8", "inventory:eth1"]
+      mtu: 1500
+
+    - endpoints: ["br-01:eth3", "client-01:eth1"]
+      mtu: 1500
+
+    - endpoints: ["br-02:eth3", "client-02:eth1"]
+      mtu: 1500
+
+    - endpoints: ["br-03:eth3", "client-03:eth1"]
+      mtu: 1500
+
+    - endpoints: ["br-04:eth3", "client-04:eth1"]
+      mtu: 1500
+
+    - endpoints: ["br-05:eth3", "client-05:eth1"]
+      mtu: 1500
+
+    - endpoints: ["br-06:eth3", "client-06:eth1"]
       mtu: 1500

@@ -1,0 +1,67 @@
+=== CLIENT 01 ===
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth1@if89        UP             10.30.1.10/24 fe80::a8c1:abff:fec1:fba4/64 
+10.30.0.10 via 10.30.1.1 dev eth1 src 10.30.1.10 uid 0 
+    cache 
+{"status": "ok"}
+HTTP 200 | Response time: 0.001732s
+{"items": [{"sku": "NET-001", "name": "Patch cable", "quantity": 48}, {"sku": "NET-002", "name": "SFP module", "quantity": 12}, {"sku": "NET-003", "name": "Access point", "quantity": 6}]}
+HTTP 200 | Response time: 0.001101s
+=== CLIENT 02 ===
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth1@if95        UP             10.30.2.10/24 fe80::a8c1:abff:fe71:f1dc/64 
+10.30.0.10 via 10.30.2.1 dev eth1 src 10.30.2.10 uid 0 
+    cache 
+{"status": "ok"}
+HTTP 200 | Response time: 0.001130s
+{"items": [{"sku": "NET-001", "name": "Patch cable", "quantity": 48}, {"sku": "NET-002", "name": "SFP module", "quantity": 12}, {"sku": "NET-003", "name": "Access point", "quantity": 6}]}
+HTTP 200 | Response time: 0.001250s
+=== CLIENT 03 ===
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth1@if87        UP             10.30.3.10/24 fe80::a8c1:abff:fe24:2dbc/64 
+10.30.0.10 via 10.30.3.1 dev eth1 src 10.30.3.10 uid 0 
+    cache 
+{"status": "ok"}
+HTTP 200 | Response time: 0.001163s
+{"items": [{"sku": "NET-001", "name": "Patch cable", "quantity": 48}, {"sku": "NET-002", "name": "SFP module", "quantity": 12}, {"sku": "NET-003", "name": "Access point", "quantity": 6}]}
+HTTP 200 | Response time: 0.001044s
+=== CLIENT 04 ===
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth1@if91        UP             10.30.4.10/24 fe80::a8c1:abff:fe0c:9c49/64 
+10.30.0.10 via 10.30.4.1 dev eth1 src 10.30.4.10 uid 0 
+    cache 
+{"status": "ok"}
+HTTP 200 | Response time: 0.001089s
+{"items": [{"sku": "NET-001", "name": "Patch cable", "quantity": 48}, {"sku": "NET-002", "name": "SFP module", "quantity": 12}, {"sku": "NET-003", "name": "Access point", "quantity": 6}]}
+HTTP 200 | Response time: 0.001118s
+=== CLIENT 05 ===
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth1@if83        UP             10.30.5.10/24 fe80::a8c1:abff:fe39:83da/64 
+10.30.0.10 via 10.30.5.1 dev eth1 src 10.30.5.10 uid 0 
+    cache 
+{"status": "ok"}
+HTTP 200 | Response time: 0.001204s
+{"items": [{"sku": "NET-001", "name": "Patch cable", "quantity": 48}, {"sku": "NET-002", "name": "SFP module", "quantity": 12}, {"sku": "NET-003", "name": "Access point", "quantity": 6}]}
+HTTP 200 | Response time: 0.001004s
+=== CLIENT 06 ===
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth1@if85        UP             10.30.6.10/24 fe80::a8c1:abff:fe52:358e/64 
+10.30.0.10 via 10.30.6.1 dev eth1 src 10.30.6.10 uid 0 
+    cache 
+{"status": "ok"}
+HTTP 200 | Response time: 0.001214s
+{"items": [{"sku": "NET-001", "name": "Patch cable", "quantity": 48}, {"sku": "NET-002", "name": "SFP module", "quantity": 12}, {"sku": "NET-003", "name": "Access point", "quantity": 6}]}
+HTTP 200 | Response time: 0.001100s
+=== SERVER ACCESS LOG ===
+10.30.1.10 - - [04/Dec/2026 05:56:53] "GET /healthz HTTP/1.1" 200 -
+10.30.1.10 - - [04/Dec/2026 05:56:54] "GET /api/v1/inventory HTTP/1.1" 200 -
+10.30.2.10 - - [04/Dec/2026 05:56:54] "GET /healthz HTTP/1.1" 200 -
+10.30.2.10 - - [04/Dec/2026 05:56:54] "GET /api/v1/inventory HTTP/1.1" 200 -
+10.30.3.10 - - [04/Dec/2026 05:56:54] "GET /healthz HTTP/1.1" 200 -
+10.30.3.10 - - [04/Dec/2026 05:56:54] "GET /api/v1/inventory HTTP/1.1" 200 -
+10.30.4.10 - - [04/Dec/2026 05:56:54] "GET /healthz HTTP/1.1" 200 -
+10.30.4.10 - - [04/Dec/2026 05:56:54] "GET /api/v1/inventory HTTP/1.1" 200 -
+10.30.5.10 - - [04/Dec/2026 05:56:54] "GET /healthz HTTP/1.1" 200 -
+10.30.5.10 - - [04/Dec/2026 05:56:54] "GET /api/v1/inventory HTTP/1.1" 200 -
+10.30.6.10 - - [04/Dec/2026 05:56:54] "GET /healthz HTTP/1.1" 200 -
+10.30.6.10 - - [04/Dec/2026 05:56:54] "GET /api/v1/inventory HTTP/1.1" 200 -
