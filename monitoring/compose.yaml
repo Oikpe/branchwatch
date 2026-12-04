@@ -1,0 +1,48 @@
+name: branchwatch-monitoring
+
+x-db-env: &db-env
+  POSTGRES_DB: zabbix
+  POSTGRES_USER: zabbix
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Create monitoring/.env first}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: *db-env
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, zabbix, -d, zabbix]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  server:
+    image: zabbix/zabbix-server-pgsql:alpine-7.0-latest
+    environment:
+      <<: *db-env
+      DB_SERVER_HOST: postgres
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:10051:10051"
+    init: true
+
+  web:
+    image: zabbix/zabbix-web-nginx-pgsql:alpine-7.0-latest
+    environment:
+      <<: *db-env
+      DB_SERVER_HOST: postgres
+      ZBX_SERVER_HOST: server
+      PHP_TZ: Asia/Jakarta
+    depends_on:
+      postgres:
+        condition: service_healthy
+      server:
+        condition: service_started
+    ports:
+      - "127.0.0.1:8081:8080"
+
+volumes:
+  postgres-data:

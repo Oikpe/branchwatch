@@ -1,0 +1,15 @@
+[Unit]
+Description=BranchWatch monitoring collector
+Wants=docker.service
+After=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=@PROJECT_ROOT@
+ExecStart=/usr/bin/python3 monitoring/collect.py --interval 15
+Environment=PYTHONDONTWRITEBYTECODE=1
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

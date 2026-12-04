@@ -1,0 +1,15 @@
+=== BASELINE ===
+2026-12-04T14:52:19+07:00
+10.30.0.10 via 10.20.0.9 dev eth1 src 10.20.0.10 uid 0 
+    cache 
+{"status": "ok"}
+=== PRIMARY LINK DOWN ===
+2026-12-04T14:52:29+07:00
+10.30.0.10 via 10.20.0.21 dev eth2 src 10.20.0.22 uid 0 
+    cache 
+{"status": "ok"}
+=== PRIMARY LINK RESTORED ===
+2026-12-04T14:54:05+07:00
+10.30.0.10 via 10.20.0.9 dev eth1 src 10.20.0.10 uid 0 
+    cache 
+{"status": "ok"}
