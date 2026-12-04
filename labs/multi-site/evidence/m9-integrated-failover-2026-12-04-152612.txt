@@ -1,0 +1,19 @@
+=== BASELINE ===
+2026-12-04T15:26:12+07:00
+10.30.0.10 via 10.20.0.9 dev eth1 src 10.20.0.10 uid 0 
+    cache 
+{"status": "ok"}
+HTTP 200
+=== PRIMARY DOWN ===
+2026-12-04T15:26:21+07:00
+10.30.0.10 via 10.20.0.21 dev eth2 src 10.20.0.22 uid 0 
+    cache 
+{"status": "ok"}
+HTTP 200
+=== RECOVERY ===
+2026-12-04T15:28:01+07:00
+10.30.0.10 via 10.20.0.9 dev eth1 src 10.20.0.10 uid 0 
+    cache 
+{"status": "ok"}
+HTTP 200
+=== PASS ===

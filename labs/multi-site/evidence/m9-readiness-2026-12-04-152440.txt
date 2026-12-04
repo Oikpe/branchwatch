@@ -1,0 +1,101 @@
+2026-12-04T15:24:40+07:00
+=== hub-b ===
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.255.0.1        1 Full/-          1m19s             36.761s 10.20.0.1       eth1:10.20.0.2                       0     0     0
+10.255.0.11       1 Full/-          1m34s             35.991s 10.20.0.18      eth2:10.20.0.17                      0     0     0
+10.255.0.12       1 Full/-          1m33s             36.081s 10.20.0.22      eth3:10.20.0.21                      0     0     0
+10.255.0.13       1 Full/-          1m43s             36.011s 10.20.0.26      eth4:10.20.0.25                      0     0     0
+10.255.0.14       1 Full/-          1m33s             36.746s 10.20.0.42      eth5:10.20.0.41                      0     0     0
+10.255.0.15       1 Full/-          1m33s             36.080s 10.20.0.46      eth6:10.20.0.45                      0     0     0
+10.255.0.16       1 Full/-          1m43s             36.083s 10.20.0.50      eth7:10.20.0.49                      0     0     0
+
+=== br-01 ===
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.255.0.1        1 Full/-          1m24s             36.726s 10.20.0.5       eth1:10.20.0.6                       0     0     0
+10.255.0.2        1 Full/-          1m34s             35.976s 10.20.0.17      eth2:10.20.0.18                      0     0     0
+
+=== br-02 ===
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.255.0.1        1 Full/-          1m19s             36.691s 10.20.0.9       eth1:10.20.0.10                      0     0     0
+10.255.0.2        1 Full/-          1m34s             35.941s 10.20.0.21      eth2:10.20.0.22                      0     0     0
+
+=== br-03 ===
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.255.0.1        1 Full/-          1m24s             36.656s 10.20.0.13      eth1:10.20.0.14                      0     0     0
+10.255.0.2        1 Full/-          1m44s             35.906s 10.20.0.25      eth2:10.20.0.26                      0     0     0
+
+=== br-04 ===
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.255.0.1        1 Full/-          1m19s             37.617s 10.20.0.29      eth1:10.20.0.30                      0     0     0
+10.255.0.2        1 Full/-          1m34s             35.868s 10.20.0.41      eth2:10.20.0.42                      0     0     0
+
+=== br-05 ===
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.255.0.1        1 Full/-          1m19s             36.582s 10.20.0.33      eth1:10.20.0.34                      0     0     0
+10.255.0.2        1 Full/-          1m34s             35.833s 10.20.0.45      eth2:10.20.0.46                      0     0     0
+
+=== br-06 ===
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.255.0.1        1 Full/-          1m19s             36.547s 10.20.0.37      eth1:10.20.0.38                      0     0     0
+10.255.0.2        1 Full/-          1m44s             35.870s 10.20.0.49      eth2:10.20.0.50                      0     0     0
+
+=== hub-a ===
+========================================================================================================================================================================================================
+Net-Inst default OSPFv2 Instance default Neighbors
+========================================================================================================================================================================================================
++---------------------------------------------------------------------------------------+
+| Interface-Name         Rtr Id            State        Pri   RetxQ    Time Before Dead |
++=======================================================================================+
+| ethernet-1/1.0         10.255.0.2        full         1     0        35               |
+| ethernet-1/2.0         10.255.0.11       full         1     0        35               |
+| ethernet-1/3.0         10.255.0.12       full         1     0        35               |
+| ethernet-1/4.0         10.255.0.13       full         1     0        35               |
+| ethernet-1/5.0         10.255.0.14       full         1     0        36               |
+| ethernet-1/6.0         10.255.0.15       full         1     0        35               |
+| ethernet-1/7.0         10.255.0.16       full         1     0        35               |
++---------------------------------------------------------------------------------------+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+No. of Neighbors: 7
+========================================================================================================================================================================================================
+=== BR02 BFD ===
+BFD Peers:
+	peer 10.20.0.9 local-address 10.20.0.10 vrf default interface eth1
+		ID: 1484731709
+		Remote ID: 16385
+		Active mode
+		Status: up
+		Uptime: 1 minute(s), 24 second(s)
+		Diagnostics: ok
+		Remote diagnostics: ok
+		Peer Type: dynamic
+		RTT min/avg/max: 0/0/0 usec
+		Profile: br02-primary
+		Local timers:
+			Detect-multiplier: 3
+			Receive interval: 1000ms
+			Transmission interval: 1000ms
+			Transmission interval (actual with jitter): 840ms
+			Detection timeout: 3000ms
+			Echo receive interval: 50ms
+			Echo transmission interval: disabled
+		Remote timers:
+			Detect-multiplier: 3
+			Receive interval: 1000ms
+			Transmission interval: 1000ms
+			Echo receive interval: disabled
+
+=== COLLECTOR ===
+active
+Dec 04 15:24:05 kooyya200 python3[739896]: 2026-12-04 15:24:05 values=75 errors=0 Response from "127.0.0.1:10051": "processed: 75; failed: 0; total: 75; seconds spent: 0.000621"
+Dec 04 15:24:05 kooyya200 python3[739896]: sent: 75; skipped: 0; total: 75
+Dec 04 15:24:19 kooyya200 python3[739896]: 2026-12-04 15:24:19 values=75 errors=0 Response from "127.0.0.1:10051": "processed: 75; failed: 0; total: 75; seconds spent: 0.000619"
+Dec 04 15:24:19 kooyya200 python3[739896]: sent: 75; skipped: 0; total: 75
+Dec 04 15:24:34 kooyya200 python3[739896]: 2026-12-04 15:24:34 values=75 errors=0 Response from "127.0.0.1:10051": "processed: 75; failed: 0; total: 75; seconds spent: 0.000589"
+Dec 04 15:24:34 kooyya200 python3[739896]: sent: 75; skipped: 0; total: 75

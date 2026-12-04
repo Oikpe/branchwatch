@@ -1,0 +1,243 @@
+2026-12-04T15:25:09+07:00
+=== enforced ===
+=== BR01: inventory HTTP ===
+PASS: healthz HTTP 200
+PASS: api/v1/inventory HTTP 200
+=== BR01: inventory ICMP ===
+PING 10.30.0.10 (10.30.0.10): 56 data bytes
+64 bytes from 10.30.0.10: seq=0 ttl=61 time=0.257 ms
+64 bytes from 10.30.0.10: seq=1 ttl=61 time=0.226 ms
+
+--- 10.30.0.10 ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.226/0.241/0.257 ms
+PASS: reachable
+=== BR01: cross-branch BR02 ===
+PING 10.30.2.10 (10.30.2.10): 56 data bytes
+
+--- 10.30.2.10 ping statistics ---
+2 packets transmitted, 0 packets received, 100% packet loss
+PASS: no replies
+=== BR01: local router management 172.20.20.2 ===
+PING 172.20.20.2 (172.20.20.2): 56 data bytes
+
+--- 172.20.20.2 ping statistics ---
+2 packets transmitted, 0 packets received, 100% packet loss
+PASS: no replies
+table inet branchwatch {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		iifname "eth3" counter packets 4 bytes 280 drop
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+		iifname "eth3" oifname { "eth1", "eth2" } ip saddr 10.30.1.0/24 ip daddr 10.30.0.10 tcp dport 8080 ct state { established, new } counter packets 51 bytes 3601 accept
+		iifname "eth3" oifname { "eth1", "eth2" } ip saddr 10.30.1.0/24 ip daddr 10.30.0.10 icmp type echo-request counter packets 26 bytes 2184 accept
+		iifname "eth3" counter packets 2 bytes 168 drop
+		iifname { "eth1", "eth2" } oifname "eth3" ip saddr 10.30.0.10 ip daddr 10.30.1.0/24 ct state established counter packets 77 bytes 6698 accept
+		iifname { "eth1", "eth2" } oifname "eth3" ip daddr 10.30.1.0/24 ct state related counter packets 0 bytes 0 accept
+		oifname "eth3" counter packets 0 bytes 0 drop
+	}
+}
+=== BR02: inventory HTTP ===
+PASS: healthz HTTP 200
+PASS: api/v1/inventory HTTP 200
+=== BR02: inventory ICMP ===
+PING 10.30.0.10 (10.30.0.10): 56 data bytes
+64 bytes from 10.30.0.10: seq=0 ttl=61 time=0.373 ms
+64 bytes from 10.30.0.10: seq=1 ttl=61 time=0.308 ms
+
+--- 10.30.0.10 ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.308/0.340/0.373 ms
+PASS: reachable
+=== BR02: cross-branch BR03 ===
+PING 10.30.3.10 (10.30.3.10): 56 data bytes
+
+--- 10.30.3.10 ping statistics ---
+2 packets transmitted, 0 packets received, 100% packet loss
+PASS: no replies
+=== BR02: local router management 172.20.20.8 ===
+PING 172.20.20.8 (172.20.20.8): 56 data bytes
+
+--- 172.20.20.8 ping statistics ---
+2 packets transmitted, 0 packets received, 100% packet loss
+PASS: no replies
+table inet branchwatch {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		iifname "eth3" counter packets 5 bytes 336 drop
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+		iifname "eth3" oifname { "eth1", "eth2" } ip saddr 10.30.2.0/24 ip daddr 10.30.0.10 tcp dport 8080 ct state { established, new } counter packets 62 bytes 4267 accept
+		iifname "eth3" oifname { "eth1", "eth2" } ip saddr 10.30.2.0/24 ip daddr 10.30.0.10 icmp type echo-request counter packets 29 bytes 2436 accept
+		iifname "eth3" counter packets 2 bytes 168 drop
+		iifname { "eth1", "eth2" } oifname "eth3" ip saddr 10.30.0.10 ip daddr 10.30.2.0/24 ct state established counter packets 87 bytes 7483 accept
+		iifname { "eth1", "eth2" } oifname "eth3" ip daddr 10.30.2.0/24 ct state related counter packets 0 bytes 0 accept
+		oifname "eth3" counter packets 0 bytes 0 drop
+	}
+}
+=== BR03: inventory HTTP ===
+PASS: healthz HTTP 200
+PASS: api/v1/inventory HTTP 200
+=== BR03: inventory ICMP ===
+PING 10.30.0.10 (10.30.0.10): 56 data bytes
+64 bytes from 10.30.0.10: seq=0 ttl=61 time=0.299 ms
+64 bytes from 10.30.0.10: seq=1 ttl=61 time=0.372 ms
+
+--- 10.30.0.10 ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.299/0.335/0.372 ms
+PASS: reachable
+=== BR03: cross-branch BR04 ===
+PING 10.30.4.10 (10.30.4.10): 56 data bytes
+
+--- 10.30.4.10 ping statistics ---
+2 packets transmitted, 0 packets received, 100% packet loss
+PASS: no replies
+=== BR03: local router management 172.20.20.9 ===
+PING 172.20.20.9 (172.20.20.9): 56 data bytes
+
+--- 172.20.20.9 ping statistics ---
+2 packets transmitted, 0 packets received, 100% packet loss
+PASS: no replies
+table inet branchwatch {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		iifname "eth3" counter packets 5 bytes 336 drop
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+		iifname "eth3" oifname { "eth1", "eth2" } ip saddr 10.30.3.0/24 ip daddr 10.30.0.10 tcp dport 8080 ct state { established, new } counter packets 61 bytes 4215 accept
+		iifname "eth3" oifname { "eth1", "eth2" } ip saddr 10.30.3.0/24 ip daddr 10.30.0.10 icmp type echo-request counter packets 29 bytes 2436 accept
+		iifname "eth3" counter packets 2 bytes 168 drop
+		iifname { "eth1", "eth2" } oifname "eth3" ip saddr 10.30.0.10 ip daddr 10.30.3.0/24 ct state established counter packets 87 bytes 7483 accept
+		iifname { "eth1", "eth2" } oifname "eth3" ip daddr 10.30.3.0/24 ct state related counter packets 0 bytes 0 accept
+		oifname "eth3" counter packets 0 bytes 0 drop
+	}
+}
+=== BR04: inventory HTTP ===
+PASS: healthz HTTP 200
+PASS: api/v1/inventory HTTP 200
+=== BR04: inventory ICMP ===
+PING 10.30.0.10 (10.30.0.10): 56 data bytes
+64 bytes from 10.30.0.10: seq=0 ttl=61 time=0.289 ms
+64 bytes from 10.30.0.10: seq=1 ttl=61 time=0.380 ms
+
+--- 10.30.0.10 ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.289/0.334/0.380 ms
+PASS: reachable
+=== BR04: cross-branch BR05 ===
+PING 10.30.5.10 (10.30.5.10): 56 data bytes
+
+--- 10.30.5.10 ping statistics ---
+2 packets transmitted, 0 packets received, 100% packet loss
+PASS: no replies
+=== BR04: local router management 172.20.20.4 ===
+PING 172.20.20.4 (172.20.20.4): 56 data bytes
+
+--- 172.20.20.4 ping statistics ---
+2 packets transmitted, 0 packets received, 100% packet loss
+PASS: no replies
+table inet branchwatch {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		iifname "eth3" counter packets 5 bytes 336 drop
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+		iifname "eth3" oifname { "eth1", "eth2" } ip saddr 10.30.4.0/24 ip daddr 10.30.0.10 tcp dport 8080 ct state { established, new } counter packets 59 bytes 4111 accept
+		iifname "eth3" oifname { "eth1", "eth2" } ip saddr 10.30.4.0/24 ip daddr 10.30.0.10 icmp type echo-request counter packets 29 bytes 2436 accept
+		iifname "eth3" counter packets 2 bytes 168 drop
+		iifname { "eth1", "eth2" } oifname "eth3" ip saddr 10.30.0.10 ip daddr 10.30.4.0/24 ct state established counter packets 85 bytes 7379 accept
+		iifname { "eth1", "eth2" } oifname "eth3" ip daddr 10.30.4.0/24 ct state related counter packets 0 bytes 0 accept
+		oifname "eth3" counter packets 0 bytes 0 drop
+	}
+}
+=== BR05: inventory HTTP ===
+PASS: healthz HTTP 200
+PASS: api/v1/inventory HTTP 200
+=== BR05: inventory ICMP ===
+PING 10.30.0.10 (10.30.0.10): 56 data bytes
+64 bytes from 10.30.0.10: seq=0 ttl=61 time=0.290 ms
+64 bytes from 10.30.0.10: seq=1 ttl=61 time=0.393 ms
+
+--- 10.30.0.10 ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.290/0.341/0.393 ms
+PASS: reachable
+=== BR05: cross-branch BR06 ===
+PING 10.30.6.10 (10.30.6.10): 56 data bytes
+
+--- 10.30.6.10 ping statistics ---
+2 packets transmitted, 0 packets received, 100% packet loss
+PASS: no replies
+=== BR05: local router management 172.20.20.5 ===
+PING 172.20.20.5 (172.20.20.5): 56 data bytes
+
+--- 172.20.20.5 ping statistics ---
+2 packets transmitted, 0 packets received, 100% packet loss
+PASS: no replies
+table inet branchwatch {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		iifname "eth3" counter packets 5 bytes 336 drop
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+		iifname "eth3" oifname { "eth1", "eth2" } ip saddr 10.30.5.0/24 ip daddr 10.30.0.10 tcp dport 8080 ct state { established, new } counter packets 67 bytes 4621 accept
+		iifname "eth3" oifname { "eth1", "eth2" } ip saddr 10.30.5.0/24 ip daddr 10.30.0.10 icmp type echo-request counter packets 32 bytes 2688 accept
+		iifname "eth3" counter packets 2 bytes 168 drop
+		iifname { "eth1", "eth2" } oifname "eth3" ip saddr 10.30.0.10 ip daddr 10.30.5.0/24 ct state established counter packets 95 bytes 8164 accept
+		iifname { "eth1", "eth2" } oifname "eth3" ip daddr 10.30.5.0/24 ct state related counter packets 0 bytes 0 accept
+		oifname "eth3" counter packets 0 bytes 0 drop
+	}
+}
+=== BR06: inventory HTTP ===
+PASS: healthz HTTP 200
+PASS: api/v1/inventory HTTP 200
+=== BR06: inventory ICMP ===
+PING 10.30.0.10 (10.30.0.10): 56 data bytes
+64 bytes from 10.30.0.10: seq=0 ttl=61 time=0.292 ms
+64 bytes from 10.30.0.10: seq=1 ttl=61 time=0.450 ms
+
+--- 10.30.0.10 ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.292/0.371/0.450 ms
+PASS: reachable
+=== BR06: cross-branch BR01 ===
+PING 10.30.1.10 (10.30.1.10): 56 data bytes
+
+--- 10.30.1.10 ping statistics ---
+2 packets transmitted, 0 packets received, 100% packet loss
+PASS: no replies
+=== BR06: local router management 172.20.20.6 ===
+PING 172.20.20.6 (172.20.20.6): 56 data bytes
+
+--- 172.20.20.6 ping statistics ---
+2 packets transmitted, 0 packets received, 100% packet loss
+PASS: no replies
+table inet branchwatch {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		iifname "eth3" counter packets 5 bytes 336 drop
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+		iifname "eth3" oifname { "eth1", "eth2" } ip saddr 10.30.6.0/24 ip daddr 10.30.0.10 tcp dport 8080 ct state { established, new } counter packets 64 bytes 4465 accept
+		iifname "eth3" oifname { "eth1", "eth2" } ip saddr 10.30.6.0/24 ip daddr 10.30.0.10 icmp type echo-request counter packets 32 bytes 2688 accept
+		iifname "eth3" counter packets 2 bytes 168 drop
+		iifname { "eth1", "eth2" } oifname "eth3" ip saddr 10.30.0.10 ip daddr 10.30.6.0/24 ct state established counter packets 94 bytes 8112 accept
+		iifname { "eth1", "eth2" } oifname "eth3" ip daddr 10.30.6.0/24 ct state related counter packets 0 bytes 0 accept
+		oifname "eth3" counter packets 0 bytes 0 drop
+	}
+}
+failures=0
